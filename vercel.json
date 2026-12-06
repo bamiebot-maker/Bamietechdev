@@ -1,0 +1,4 @@
+{
+  "buildCommand": "rm -rf dist && mkdir -p dist && cp -R index.html 404.html style.css script.js content-store.js assets img dist/",
+  "outputDirectory": "dist"
+}

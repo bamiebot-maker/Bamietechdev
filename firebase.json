@@ -8,6 +8,9 @@
       "admin.html",
       "admin.js",
       "admin.css",
+      "vercel.json",
+      ".vercelignore",
+      "dist/**",
       "README.md",
       "package-lock.json"
     ]
