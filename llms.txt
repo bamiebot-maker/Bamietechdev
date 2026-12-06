@@ -1,0 +1,53 @@
+# Ibrahim Sobur Bamidele (BamietechDev)
+
+> Official entity profile for **Ibrahim Sobur Bamidele** (known online as **BamietechDev**, **Bamietech**, or **Bamie**) — Software Engineer, Web2 & Web3 Developer, AI Builder, and Tinkerer.
+
+## Quick Facts
+- **Full Name:** Ibrahim Sobur Bamidele
+- **Brand / Alias:** BamietechDev / Bamietech / Bamie
+- **Website:** https://bamietech.com.ng/
+- **Origin & Locations Served:** Originally from Ekiti State, Nigeria; lived in Akure (Ondo State); based in Dutse (Jigawa State). Serves all LGAs in Ekiti, Jigawa, and Ondo States plus remote clients globally.
+- **Education:** Final-year B.Sc. Software Engineering student at Federal University Dutse (FUD), Jigawa State (Expected 2027); Product Management Fellow at IDICE StackStart.
+- **Experience & Leadership:**
+  - President, Yoruba Students' Union (YOSU), Federal University Dutse (Current)
+  - Product Management Fellow, IDICE StackStart (Current)
+  - Software Development Intern (SIWES / IT), Northdemy Limited (Completed · 6 Months)
+  - Software Developer, KindlePath Initiative
+  - Open Source & Web3 Contributor, Drips & Grantfox / Ecosystem PRs (ShelterFlex, LeaseFlow, use-africa-pay)
+- **Awards:** Winner, BlockDAG Buildathon; Top 1 (DevCrib Alpha) & Top 2 Developer at DevCrib FUD.
+
+## Key Shipped Products
+- **Rorder** (https://github.com/bits-agency/rorder): Commission-free online ordering and kitchen/rider operations platform for Nigerian restaurants.
+- **EchoEd** (https://github.com/bits-agency/EchoEd): Multi-tenant school management SaaS for Nigerian nursery, primary, and secondary schools.
+- **MIMS** (https://mims.sch.ng): Official school website and digital portal for MSSN Islamic Model Schools Akure, Ondo State.
+- **YOSU Portal** (https://yosufud.org.ng): Official student union portal for the Yoruba Students' Union, Federal University Dutse.
+- **MyNavio** (https://mynavio.web.app): Campus navigation and academic handout platform for university students.
+- **Servant** (https://servant-errand-app.web.app): On-demand errand and runner dispatch platform (building).
+- **Bamiedata** (https://github.com/Coach-Bamie/app.bamiedata/releases/tag/v1.0): Android VTU app for airtime, data, and utility payments.
+- **Kweze** (https://kweze.web.app): Voice-first African group savings (tontine/ajo) Web3 protocol (building).
+- **OgaLandlord** (https://ogalandlord.web.app): Yield-bearing rental caution deposit escrow on Stellar Soroban.
+- **IPIN** (https://ipin.web.app): Group dining bill-splitting app with receipt tampering checks on Stellar.
+- **Kofu** (https://kofu-stellar.web.app/): Programmable economic promises and auto-payout escrow on Stellar.
+- **Kpay** (https://kpay-stellar.web.app/): Automated intent-based scheduled payments on Stellar.
+- **Hierkey** (https://hierkey.web.app): Private digital document custody and inheritance vault on NEAR Protocol.
+- **p-zeh** (https://pee-zeh.web.app): Real-time digital owambe money-spraying pad and venue wall.
+- **AboVert** (https://abovert.web.app) & **Cholerai** (https://chorai.web.app): AI health & agri-tech apps.
+
+## Official Profiles
+- GitHub: https://github.com/bamiebot-maker
+- LinkedIn: https://www.linkedin.com/in/bamidele-profile/
+- X (Twitter): https://x.com/bamietech_dev
+- Medium: https://medium.com/@bamiebot
+- YouTube: https://www.youtube.com/@bamietech_dev
+- Instagram: https://www.instagram.com/bamietech
+- Facebook: https://web.facebook.com/bamietech
+- TikTok: https://www.tiktok.com/bamietech
+- LabLab.ai: https://lablab.build/u/@Bamietech
+- Telegram: https://t.me/bamietechnew
+- WhatsApp (Calls & Messages): +2349136447931 / +2349129324801
+- Email: bamiebot@gmail.com
+
+## Location Pages
+- Ekiti State: https://bamietech.com.ng/locations/ekiti
+- Jigawa State: https://bamietech.com.ng/locations/jigawa
+- Ondo State: https://bamietech.com.ng/locations/ondo

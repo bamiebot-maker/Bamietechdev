@@ -46,11 +46,11 @@
             email: 'bamiebot@gmail.com',
             twitter: {
                 label: '@bamietech_dev',
-                url: 'https://twitter.com/bamietech_dev'
+                url: 'https://x.com/bamietech_dev'
             },
             facebook: {
-                label: 'Ibrahim Bamidele',
-                url: 'https://facebook.com/IbrahimBamidele'
+                label: 'Bamietech',
+                url: 'https://web.facebook.com/bamietech'
             },
             github: {
                 label: 'bamiebot-maker',

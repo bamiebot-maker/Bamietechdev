@@ -1,6 +1,6 @@
 {
   "cleanUrls": true,
   "trailingSlash": false,
-  "buildCommand": "rm -rf dist && mkdir -p dist && cp -R index.html 404.html favicon.ico robots.txt sitemap.xml style.css script.js content-store.js assets img locations dist/",
+  "buildCommand": "rm -rf dist && mkdir -p dist && cp -R index.html about.html 404.html favicon.ico robots.txt sitemap.xml llms.txt style.css script.js content-store.js assets img locations dist/",
   "outputDirectory": "dist"
 }

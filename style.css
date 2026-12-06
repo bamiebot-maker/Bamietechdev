@@ -1548,6 +1548,13 @@ body {
     font-size: 0.88rem;
     font-weight: 600;
     color: var(--ink-soft);
+    text-decoration: none;
+    transition: var(--transition);
+}
+
+a.lga-chip:hover {
+    border-color: var(--accent-deep);
+    color: var(--accent-deep);
 }
 
 .location-services-grid {
