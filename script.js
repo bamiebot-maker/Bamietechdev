@@ -304,7 +304,7 @@ function renderProjects() {
         const img = document.createElement('img');
         img.className = 'project-img';
         img.src = project.imageUrl || '';
-        img.alt = `${project.name || 'Project'} preview`;
+        img.alt = `${project.name || 'Project'} — ${project.track || 'Software'} built by Ibrahim Sobur Bamidele (BamietechDev)`;
         img.decoding = 'async';
 
         if (primaryUrl) {
@@ -367,6 +367,7 @@ function renderProjects() {
             installBtn.target = '_blank';
             installBtn.rel = 'noopener noreferrer';
             installBtn.setAttribute('download', '');
+            installBtn.setAttribute('aria-label', `Install ${project.name} Android APK by BamietechDev`);
             installBtn.innerHTML = '<i class="fas fa-download" aria-hidden="true"></i><span>Install App (APK)</span>';
             actions.append(installBtn);
         } else if (project.liveUrl) {
@@ -376,6 +377,7 @@ function renderProjects() {
             liveBtn.target = '_blank';
             liveBtn.rel = 'noopener noreferrer';
             const label = project.status === 'building' ? 'Live Preview' : 'Visit Site';
+            liveBtn.setAttribute('aria-label', `${label} for ${project.name} by Ibrahim Sobur Bamidele`);
             liveBtn.innerHTML = `<span>${label}</span><i class="fas fa-arrow-up-right-from-square" aria-hidden="true"></i>`;
             actions.append(liveBtn);
         }
@@ -386,6 +388,7 @@ function renderProjects() {
             repoBtn.href = project.repoUrl;
             repoBtn.target = '_blank';
             repoBtn.rel = 'noopener noreferrer';
+            repoBtn.setAttribute('aria-label', `View ${project.name} source code on GitHub`);
             repoBtn.innerHTML = '<i class="fab fa-github" aria-hidden="true"></i><span>GitHub</span>';
             actions.append(repoBtn);
         }
