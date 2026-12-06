@@ -3,6 +3,18 @@
     "public": ".",
     "cleanUrls": true,
     "trailingSlash": false,
+    "redirects": [
+      {
+        "source": "/",
+        "destination": "https://bamietech.com.ng/",
+        "type": 301
+      },
+      {
+        "source": "/:path*",
+        "destination": "https://bamietech.com.ng/:path",
+        "type": 301
+      }
+    ],
     "ignore": [
       "firebase.json",
       "**/.*",
