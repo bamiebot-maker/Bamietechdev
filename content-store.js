@@ -1,6 +1,7 @@
 (() => {
-    const STORAGE_KEY = 'bamietech_portfolio_content_v5';
+    const STORAGE_KEY = 'bamietech_portfolio_content_v6';
     const LEGACY_STORAGE_KEYS = [
+        'bamietech_portfolio_content_v5',
         'bamietech_portfolio_content',
         'bamietech_portfolio_content_v3',
         'bamietech_portfolio_content_v2',
@@ -25,11 +26,11 @@
             heroTag: 'Open to product, AI & Web3 builds',
             roleLine: 'Software Engineer · AI Builder & Tinkerer',
             heroHeadline: 'I build real products with AI & code.',
-            heroDescription: 'I am a software engineer and tinkerer who builds with AI every day—turning everyday ideas across Web2 and Web3 into simple, usable products people can actually rely on.',
+            heroDescription: 'A software engineer and tinkerer building practical Web2 & Web3 tools with AI—turning everyday ideas into products people rely on.',
             aboutParagraphs: [
                 'I am Ibrahim Sobur Bamidele, a final-year Software Engineering student from Ekiti State, Nigeria—having lived in Akure and now building out of Dutse.',
                 'I love tinkering with AI tools and modern web tech to move fast from rough ideas to working products—whether that means helping restaurants take direct orders, helping schools run online, or making Web3 feel invisible to everyday users.',
-                'Beyond shipping apps, I have completed a 6-month software engineering internship at Northdemy Limited, learn Product Management at IDICE StackStart, and lead student developer teams in hackathons.'
+                'Beyond shipping apps, I have completed a 6-month software engineering internship at Northdemy Limited, learn Product Management at IDICE StackStart, and currently serve as President of the Yoruba Students’ Union (YOSU) at Federal University Dutse.'
             ],
             stats: [
                 { value: '18+', label: 'Products shipped & building' },
@@ -282,6 +283,11 @@
             }
         ],
         achievements: [
+            {
+                id: 'yosu-president-fud',
+                title: "President, Yoruba Students' Union (YOSU), FUD",
+                description: 'Currently serving as President of the Yoruba Students’ Union at Federal University Dutse, leading student welfare, governance, and community initiatives.'
+            },
             {
                 id: 'ach-blockdag',
                 title: 'Winner, BlockDAG Buildathon',
