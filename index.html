@@ -3,401 +3,373 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Ibrahim Sobur Bamidele | Software Engineer | Web Developer</title>
-    <link rel="stylesheet" href="style.css?v=2.3">
+    <title>Ibrahim Sobur Bamidele (BamietechDev) | Software Engineer &amp; AI Builder</title>
+    <meta name="description" content="Portfolio of Ibrahim Sobur Bamidele (BamietechDev) — Software Engineer, AI builder, and tinkerer shipping practical Web2 and Web3 products.">
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%2304162e'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' font-family='Arial,sans-serif' font-weight='700' font-size='28' fill='%2300c8ff'%3EB%3C/text%3E%3C/svg%3E">
+    <link rel="stylesheet" href="style.css?v=3.0">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 </head>
 <body>
-    <div class="bg-grid" aria-hidden="true"></div>
-    <div class="bg-noise" aria-hidden="true"></div>
-    <div class="bg-glow bg-glow-a" aria-hidden="true"></div>
-    <div class="bg-glow bg-glow-b" aria-hidden="true"></div>
-
-    <nav class="navbar">
-        <div class="nav-container">
+    <header class="navbar" id="navbar">
+        <div class="container nav-container">
             <a href="#home" class="nav-logo" id="nav-brand">Bamietech<span>Dev</span></a>
-            <div class="nav-menu" id="nav-menu">
-                <a href="#home" class="nav-link">Home</a>
+
+            <nav class="nav-menu" id="nav-menu" aria-label="Primary navigation">
                 <a href="#about" class="nav-link">About</a>
+                <a href="#projects" class="nav-link">Projects</a>
                 <a href="#experience" class="nav-link">Experience</a>
                 <a href="#skills" class="nav-link">Skills</a>
-                <a href="#projects" class="nav-link">Projects</a>
-                <a href="#status" class="nav-link">Status</a>
-                <a href="#achievements" class="nav-link">Achievements</a>
-                <a href="#education" class="nav-link">Education</a>
                 <a href="#contact" class="nav-link">Contact</a>
-            </div>
-            <button class="hamburger" id="hamburger" aria-label="Open menu" aria-expanded="false" aria-controls="nav-menu">
+                <a href="#contact" class="nav-cta">Hire me</a>
+            </nav>
+
+            <button type="button" class="hamburger" id="hamburger" aria-label="Open menu" aria-expanded="false" aria-controls="nav-menu">
                 <span class="bar"></span>
                 <span class="bar"></span>
                 <span class="bar"></span>
             </button>
         </div>
-    </nav>
+    </header>
 
-    <section id="home" class="hero section-block">
-        <div class="container hero-shell">
-            <div class="hero-content" data-reveal>
-                <h1 class="hero-title" id="hero-title">Ibrahim Sobur <span>Bamidele</span></h1>
-                <p class="hero-subtitle" id="hero-role-line">Software Engineer | Web Developer</p>
-                <p class="hero-description" id="hero-description">I build secure, high-performance web applications, robust APIs, and interactive user experiences across Web2 and Web3, utilizing Solidity for smart contract integrations and AI prompt workflows to optimize delivery.</p>
-                <div class="hero-buttons">
-                    <a href="#projects" class="btn btn-primary">Explore Projects</a>
-                    <a href="#status" class="btn btn-secondary">View Current Status</a>
-                    <a href="assets/Ibrahim_Sobur_Bamidele_Resume.pdf" id="hero-resume-link" download class="btn btn-resume">
-                        <i class="fas fa-download"></i> Resume
-                    </a>
+    <main>
+        <section id="home" class="hero">
+            <div class="container hero-shell">
+                <div class="hero-content">
+                    <p class="hero-kicker" id="hero-role-line">
+                        <span class="live-dot" aria-hidden="true"></span>
+                        <span>Software Engineer · AI Builder &amp; Tinkerer</span>
+                    </p>
+                    <h1 class="hero-title" id="hero-title">I build real products with <span>AI &amp; code.</span></h1>
+                    <p class="hero-description" id="hero-description">I am a software engineer and tinkerer who builds with AI every day—turning everyday ideas across Web2 and Web3 into simple, usable products people can actually rely on.</p>
+                    <div class="hero-buttons">
+                        <a href="#projects" class="btn btn-primary">Explore Projects</a>
+                        <a href="assets/Ibrahim_Sobur_Bamidele_Resume.pdf" id="hero-resume-link" download class="btn btn-secondary">
+                            <i class="fas fa-download" aria-hidden="true"></i>
+                            <span>Download Resume</span>
+                        </a>
+                    </div>
                 </div>
-                <ul class="hero-metrics" id="hero-metrics"></ul>
-                <div class="hero-metrics-nav" id="hero-metrics-nav" aria-label="Hero stats slider controls"></div>
-            </div>
 
-            <div class="hero-visual" data-reveal>
-                <div class="avatar-frame">
-                    <img src="img/bamie.jpg" alt="Ibrahim Sobur Bamidele" class="profile-image" id="profile-image">
+                <div class="hero-visual">
+                    <div class="avatar-frame">
+                        <img src="img/bamie.jpg" alt="Ibrahim Sobur Bamidele" class="profile-image" id="profile-image">
+                    </div>
                 </div>
-                <div class="orbit orbit-one">Web2</div>
-                <div class="orbit orbit-two">Web3</div>
-                <div class="orbit orbit-three">Solidity</div>
-                <div class="orbit orbit-four">Coding</div>
-                <div class="orbit orbit-five">Open to Work</div>
-                <div class="orbit orbit-six">Building</div>
-            </div>
-        </div>
-    </section>
-
-    <section id="about" class="about section-block">
-        <div class="container">
-            <div class="section-heading" data-reveal>
-                <p class="section-kicker">Origin Block</p>
-                <h2 class="section-title">Builder Profile</h2>
             </div>
 
-            <div class="about-grid">
-                <article class="about-card" data-reveal>
-                    <h3>Mission</h3>
-                    <div id="about-text"></div>
-                </article>
+            <div class="tech-strip" aria-label="Core technologies">
+                <div class="tech-strip-track">
+                    <span class="tech-pill"><i class="fab fa-react"></i> React &amp; Next.js</span>
+                    <span class="tech-pill"><i class="fab fa-node-js"></i> Node.js</span>
+                    <span class="tech-pill"><i class="fas fa-code"></i> TypeScript</span>
+                    <span class="tech-pill"><i class="fas fa-database"></i> PostgreSQL &amp; SQLite</span>
+                    <span class="tech-pill"><i class="fas fa-robot"></i> AI Workflows</span>
+                    <span class="tech-pill"><i class="fas fa-cubes"></i> Stellar &amp; Soroban</span>
+                    <span class="tech-pill"><i class="fas fa-shield-halved"></i> NEAR &amp; Web3</span>
+                    <span class="tech-pill"><i class="fab fa-docker"></i> Docker</span>
+                    <span class="tech-pill"><i class="fas fa-fire"></i> Firebase &amp; Supabase</span>
+                    <span class="tech-pill" aria-hidden="true"><i class="fab fa-react"></i> React &amp; Next.js</span>
+                    <span class="tech-pill" aria-hidden="true"><i class="fab fa-node-js"></i> Node.js</span>
+                    <span class="tech-pill" aria-hidden="true"><i class="fas fa-code"></i> TypeScript</span>
+                    <span class="tech-pill" aria-hidden="true"><i class="fas fa-database"></i> PostgreSQL &amp; SQLite</span>
+                    <span class="tech-pill" aria-hidden="true"><i class="fas fa-robot"></i> AI Workflows</span>
+                    <span class="tech-pill" aria-hidden="true"><i class="fas fa-cubes"></i> Stellar &amp; Soroban</span>
+                </div>
+            </div>
 
-                <aside class="about-facts" data-reveal>
-                    <div class="fact-card">
-                        <h4>Primary Focus</h4>
-                        <p>Secure full-stack apps + practical on-chain integration</p>
+            <div class="container">
+                <ul class="hero-metrics" id="hero-metrics" aria-label="Quick stats"></ul>
+            </div>
+        </section>
+
+        <section id="about" class="section-block section-tinted">
+            <div class="container">
+                <div class="section-heading">
+                    <p class="section-kicker">About</p>
+                    <h2 class="section-title">Builder Profile</h2>
+                </div>
+
+                <div class="about-grid">
+                    <article class="about-card">
+                        <h3>Ibrahim Sobur Bamidele</h3>
+                        <div id="about-text"></div>
+                    </article>
+
+                    <aside class="about-facts">
+                        <div class="fact-card">
+                            <h4>AI-First Tinkering</h4>
+                            <p>I prototype rapidly with AI tools—moving from rough ideas to tested products people can use right away.</p>
+                        </div>
+                        <div class="fact-card">
+                            <h4>Product &amp; Web3 Focus</h4>
+                            <p>Shipping everyday tools for restaurants, schools, and communities alongside practical Web3 experiences.</p>
+                        </div>
+                        <div class="fact-card">
+                            <h4>Open to Work</h4>
+                            <p>Available for full-stack roles, product fellowships, freelance builds, and collaborative startup teams.</p>
+                        </div>
+                    </aside>
+                </div>
+            </div>
+        </section>
+
+        <section id="projects" class="section-block">
+            <div class="container">
+                <div class="section-head-split">
+                    <div class="section-heading">
+                        <p class="section-kicker">Selected Work</p>
+                        <h2 class="section-title">Things I Have Built</h2>
                     </div>
-                    <div class="fact-card">
-                        <h4>Current Mode</h4>
-                        <p>Shipping active products while expanding Web3 engineering depth</p>
+
+                    <div class="project-legend" aria-label="Project status key">
+                        <span class="legend-item"><span class="legend-dot live"></span>Live</span>
+                        <span class="legend-item"><span class="legend-dot building"></span>Building</span>
+                        <span class="legend-item"><span class="legend-dot pilot"></span>Pilot</span>
                     </div>
-                    <div class="fact-card">
-                        <h4>Collaboration</h4>
-                        <p>Open to freelance work, startup squads, and technical partnerships</p>
+                </div>
+
+                <div class="project-filters" id="project-filters" role="tablist" aria-label="Filter projects by category">
+                    <button type="button" class="filter-pill active" data-filter="all" role="tab" aria-selected="true">All</button>
+                    <button type="button" class="filter-pill" data-filter="saas" role="tab" aria-selected="false">SaaS &amp; Apps</button>
+                    <button type="button" class="filter-pill" data-filter="web3" role="tab" aria-selected="false">Web3</button>
+                    <button type="button" class="filter-pill" data-filter="campus" role="tab" aria-selected="false">Campus &amp; Community</button>
+                    <button type="button" class="filter-pill" data-filter="ai" role="tab" aria-selected="false">AI</button>
+                </div>
+
+                <div class="projects-grid" id="projects-grid"></div>
+
+                <div class="projects-actions" id="projects-actions">
+                    <button type="button" class="btn btn-secondary" id="projects-toggle">View More Projects</button>
+                </div>
+            </div>
+        </section>
+
+        <section id="experience" class="section-block section-tinted">
+            <div class="container">
+                <div class="section-heading">
+                    <p class="section-kicker">Journey</p>
+                    <h2 class="section-title">Experience &amp; Education</h2>
+                </div>
+
+                <div class="journey-grid">
+                    <div>
+                        <h3 class="subsection-title">Experience</h3>
+                        <div class="experience-timeline" id="experience-timeline"></div>
                     </div>
-                </aside>
-            </div>
-        </div>
-    </section>
-
-    <section id="experience" class="experience section-block">
-        <div class="container">
-            <div class="section-heading" data-reveal>
-                <p class="section-kicker">Employment History</p>
-                <h2 class="section-title">Professional Experience</h2>
-            </div>
-
-            <div class="experience-timeline" id="experience-timeline" data-reveal></div>
-        </div>
-    </section>
-
-    <section id="skills" class="skills section-block">
-        <div class="container">
-            <div class="section-heading" data-reveal>
-                <p class="section-kicker">Tech Stack</p>
-                <h2 class="section-title">Execution Layer</h2>
-            </div>
-
-            <div class="skills-timeline" data-reveal>
-                <!-- Languages -->
-                <div class="skills-timeline-item">
-                    <div class="skills-timeline-node">
-                        <i class="fas fa-code"></i>
+                    <div>
+                        <h3 class="subsection-title">Education &amp; Training</h3>
+                        <div class="education-grid" id="education-grid"></div>
                     </div>
-                    <div class="skills-timeline-content">
-                        <h3>Languages</h3>
+                </div>
+            </div>
+        </section>
+
+        <section id="skills" class="section-block">
+            <div class="container">
+                <div class="section-heading">
+                    <p class="section-kicker">Toolbox</p>
+                    <h2 class="section-title">Skills &amp; Stack</h2>
+                </div>
+
+                <div class="skills-grid-clean">
+                    <article class="skill-group-card">
+                        <h3><i class="fas fa-code" aria-hidden="true"></i> Languages &amp; Frontend</h3>
                         <div class="skill-tags">
-                            <span class="tag">HTML5</span>
-                            <span class="tag">CSS3</span>
                             <span class="tag">JavaScript</span>
                             <span class="tag">TypeScript</span>
-                            <span class="tag">PHP</span>
-                            <span class="tag">Rust</span>
-                            <span class="tag">Solidity</span>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Frameworks & Tech -->
-                <div class="skills-timeline-item">
-                    <div class="skills-timeline-node">
-                        <i class="fas fa-layer-group"></i>
-                    </div>
-                    <div class="skills-timeline-content">
-                        <h3>Frameworks & Tech</h3>
-                        <div class="skill-tags">
                             <span class="tag">React</span>
+                            <span class="tag">Next.js</span>
+                            <span class="tag">Vite</span>
+                            <span class="tag">Tailwind CSS</span>
+                            <span class="tag">HTML5 &amp; CSS3</span>
+                            <span class="tag">PHP</span>
+                        </div>
+                    </article>
+
+                    <article class="skill-group-card">
+                        <h3><i class="fas fa-server" aria-hidden="true"></i> Backend &amp; Databases</h3>
+                        <div class="skill-tags">
                             <span class="tag">Node.js</span>
-                            <span class="tag">Firebase</span>
+                            <span class="tag">REST APIs</span>
+                            <span class="tag">PostgreSQL</span>
+                            <span class="tag">SQLite</span>
                             <span class="tag">Supabase</span>
-                            <span class="tag">SQL / Databases</span>
+                            <span class="tag">Firebase</span>
+                            <span class="tag">Prisma</span>
                             <span class="tag">Docker</span>
                         </div>
-                    </div>
-                </div>
+                    </article>
 
-                <!-- Version Control -->
-                <div class="skills-timeline-item">
-                    <div class="skills-timeline-node">
-                        <i class="fas fa-code-branch"></i>
-                    </div>
-                    <div class="skills-timeline-content">
-                        <h3>Version Control</h3>
+                    <article class="skill-group-card">
+                        <h3><i class="fas fa-cubes" aria-hidden="true"></i> Web3 &amp; Ecosystem</h3>
                         <div class="skill-tags">
-                            <span class="tag">Git</span>
-                            <span class="tag">GitHub</span>
+                            <span class="tag">Stellar &amp; Soroban</span>
+                            <span class="tag">Rust</span>
+                            <span class="tag">NEAR Protocol</span>
+                            <span class="tag">Solidity</span>
+                            <span class="tag">Passkeys (WebAuthn)</span>
+                            <span class="tag">Paystack</span>
                         </div>
-                    </div>
-                </div>
+                    </article>
 
-                <!-- AI Tools -->
-                <div class="skills-timeline-item">
-                    <div class="skills-timeline-node">
-                        <i class="fas fa-robot"></i>
-                    </div>
-                    <div class="skills-timeline-content">
-                        <h3>AI Tools</h3>
+                    <article class="skill-group-card">
+                        <h3><i class="fas fa-robot" aria-hidden="true"></i> AI, Product &amp; Quality</h3>
                         <div class="skill-tags">
-                            <span class="tag">ChatGPT</span>
-                            <span class="tag">Gemini</span>
-                            <span class="tag">GitHub Copilot</span>
-                            <span class="tag">Codex</span>
-                            <span class="tag">Antigravity AI</span>
-                            <span class="tag">Prompt Engineering</span>
+                            <span class="tag">AI-Assisted Building</span>
+                            <span class="tag">Prompt Workflows</span>
+                            <span class="tag">Product Management</span>
+                            <span class="tag">Git &amp; GitHub</span>
+                            <span class="tag">Playwright</span>
+                            <span class="tag">Vitest</span>
                         </div>
-                    </div>
-                </div>
-
-                <!-- Other Tools -->
-                <div class="skills-timeline-item">
-                    <div class="skills-timeline-node">
-                        <i class="fas fa-tools"></i>
-                    </div>
-                    <div class="skills-timeline-content">
-                        <h3>Other Tools</h3>
-                        <div class="skill-tags">
-                            <span class="tag">Prismatic</span>
-                            <span class="tag">REST APIs</span>
-                            <span class="tag">Vibe Coding</span>
-                        </div>
-                    </div>
+                    </article>
                 </div>
             </div>
-        </div>
-    </section>
+        </section>
 
-    <section id="projects" class="projects section-block">
-        <div class="container">
-            <div class="section-heading" data-reveal>
-                <p class="section-kicker">Portfolio Grid</p>
-                <h2 class="section-title">Recent Work</h2>
-            </div>
+        <section id="status" class="section-block section-tinted">
+            <div class="container">
+                <div class="section-heading">
+                    <p class="section-kicker">Currently</p>
+                    <h2 class="section-title">What I Am Building &amp; Open To</h2>
+                </div>
 
-            <div class="project-legend" data-reveal>
-                <span class="legend-item"><span class="legend-dot live"></span>Live (opens live link)</span>
-                <span class="legend-item"><span class="legend-dot building"></span>Building (opens GitHub repo)</span>
-                <span class="legend-item"><span class="legend-dot pilot"></span>Pilot / Internal</span>
-            </div>
+                <div class="status-grid">
+                    <article class="status-panel">
+                        <h3><i class="fas fa-hammer" aria-hidden="true"></i> In Progress</h3>
+                        <ul class="status-list" id="status-building-list"></ul>
+                    </article>
 
-            <div class="projects-grid" id="projects-grid"></div>
-            <div class="projects-actions" id="projects-actions">
-                <button type="button" class="btn btn-secondary" id="projects-toggle">View More Projects</button>
-            </div>
-        </div>
-    </section>
+                    <article class="status-panel">
+                        <h3><i class="fas fa-bolt" aria-hidden="true"></i> Availability</h3>
+                        <ul class="availability-list" id="availability-list"></ul>
+                    </article>
+                </div>
 
-    <section id="status" class="status section-block">
-        <div class="container">
-            <div class="section-heading" data-reveal>
-                <p class="section-kicker">Live Dashboard</p>
-                <h2 class="section-title">Current Projects and Status</h2>
-            </div>
-
-            <div class="status-grid">
-                <article class="status-panel" data-reveal>
-                    <h3><i class="fas fa-satellite-dish"></i> Current Sprint</h3>
-                    <ul class="status-list" id="status-building-list"></ul>
-                </article>
-
-                <article class="status-panel" data-reveal>
-                    <h3><i class="fas fa-broadcast-tower"></i> Live Operations</h3>
-                    <ul class="status-list" id="status-live-list"></ul>
-                </article>
-
-                <article class="status-panel" data-reveal>
-                    <h3><i class="fas fa-bolt"></i> Availability</h3>
-                    <ul class="availability-list" id="availability-list"></ul>
-                </article>
-            </div>
-
-            <article class="status-timeline" data-reveal>
-                <h3>Project State Timeline</h3>
-                <div id="status-timeline"></div>
-            </article>
-
-            <article class="github-stats" data-reveal>
-                <h3><i class="fab fa-github"></i> GitHub Contributions & Stats</h3>
-                <div class="github-stats-container">
+                <article class="github-stats" id="github-stats-card">
+                    <div class="github-stats-head">
+                        <h3><i class="fab fa-github" aria-hidden="true"></i> GitHub Activity</h3>
+                        <a href="https://github.com/bamiebot-maker/" target="_blank" rel="noopener noreferrer" class="text-link">
+                            @bamiebot-maker <i class="fas fa-arrow-up-right-from-square" aria-hidden="true"></i>
+                        </a>
+                    </div>
                     <div class="github-chart-wrapper">
-                        <img src="https://ghchart.rshah.org/00c8ff/bamiebot-maker" alt="Ibrahim's GitHub Contributions Calendar" class="github-chart-img">
+                        <img src="https://ghchart.rshah.org/0096cf/bamiebot-maker" alt="Ibrahim's GitHub Contributions Calendar" class="github-chart-img" id="github-chart-img" decoding="async">
                     </div>
-                    <div class="github-cards">
-                        <img src="https://github-readme-stats.vercel.app/api?username=bamiebot-maker&show_icons=true&theme=transparent&title_color=0096cf&icon_color=0096cf&text_color=2c4466&bg_color=00000000&hide_border=true&include_all_commits=true&count_private=true" alt="Ibrahim's GitHub Stats" class="github-stats-card">
-                        <img src="https://github-readme-stats.vercel.app/api/top-langs/?username=bamiebot-maker&layout=compact&theme=transparent&title_color=0096cf&icon_color=0096cf&text_color=2c4466&bg_color=00000000&hide_border=true" alt="Ibrahim's Top Languages" class="github-langs-card">
+                </article>
+            </div>
+        </section>
+
+        <section id="achievements" class="section-block">
+            <div class="container">
+                <div class="section-heading">
+                    <p class="section-kicker">Milestones</p>
+                    <h2 class="section-title">Achievements &amp; Leadership</h2>
+                </div>
+
+                <div class="achievement-grid" id="achievement-grid"></div>
+                <div id="achievements-toggle-slot"></div>
+            </div>
+        </section>
+
+        <section id="contact" class="section-block section-tinted">
+            <div class="container">
+                <div class="section-heading">
+                    <p class="section-kicker">Contact</p>
+                    <h2 class="section-title">Let's Work Together</h2>
+                </div>
+
+                <div class="contact-shell">
+                    <div class="contact-info">
+                        <a class="contact-item" id="contact-whatsapp" href="https://wa.me/2349129324801" target="_blank" rel="noopener noreferrer">
+                            <i class="fab fa-whatsapp" aria-hidden="true"></i>
+                            <div>
+                                <h3>WhatsApp</h3>
+                                <p id="contact-whatsapp-label">+2349129324801</p>
+                            </div>
+                        </a>
+                        <a class="contact-item" id="contact-email" href="mailto:bamiebot@gmail.com">
+                            <i class="fas fa-envelope" aria-hidden="true"></i>
+                            <div>
+                                <h3>Email</h3>
+                                <p id="contact-email-label">bamiebot@gmail.com</p>
+                            </div>
+                        </a>
+                        <a class="contact-item" id="contact-twitter" href="https://twitter.com/bamietech_dev" target="_blank" rel="noopener noreferrer">
+                            <i class="fab fa-twitter" aria-hidden="true"></i>
+                            <div>
+                                <h3>X (Twitter)</h3>
+                                <p id="contact-twitter-label">@bamietech_dev</p>
+                            </div>
+                        </a>
+                        <a class="contact-item" id="contact-github" href="https://github.com/bamiebot-maker/" target="_blank" rel="noopener noreferrer">
+                            <i class="fab fa-github" aria-hidden="true"></i>
+                            <div>
+                                <h3>GitHub</h3>
+                                <p id="contact-github-label">bamiebot-maker</p>
+                            </div>
+                        </a>
+                    </div>
+
+                    <div class="contact-form-wrap">
+                        <form id="contactForm" class="contact-form">
+                            <div class="form-group">
+                                <label for="name">Name</label>
+                                <input type="text" id="name" name="name" placeholder="Your name" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="email">Email</label>
+                                <input type="email" id="email" name="email" placeholder="you@example.com" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="message">Message</label>
+                                <textarea id="message" name="message" rows="4" placeholder="Tell me about what you are building" required></textarea>
+                            </div>
+                            <button type="submit" class="btn btn-primary btn-full">Send Message</button>
+                        </form>
                     </div>
                 </div>
-            </article>
-        </div>
-    </section>
-
-    <section id="achievements" class="achievements section-block">
-        <div class="container">
-            <div class="section-heading" data-reveal>
-                <p class="section-kicker">Track Record</p>
-                <h2 class="section-title">Achievements and Leadership</h2>
             </div>
-
-            <div class="achievement-timeline" id="achievement-timeline" data-reveal></div>
-        </div>
-    </section>
-
-    <section id="education" class="education section-block">
-        <div class="container">
-            <div class="section-heading" data-reveal>
-                <p class="section-kicker">Knowledge Layer</p>
-                <h2 class="section-title">Education and Training</h2>
-            </div>
-
-            <div class="education-grid" id="education-grid"></div>
-        </div>
-    </section>
-
-    <section id="contact" class="contact section-block">
-        <div class="container">
-            <div class="section-heading" data-reveal>
-                <p class="section-kicker">Ping Me</p>
-                <h2 class="section-title">Get In Touch</h2>
-            </div>
-
-            <div class="contact-shell">
-                <div class="contact-info" data-reveal>
-                    <a class="contact-item" id="contact-whatsapp" href="https://wa.me/2349129324801" target="_blank" rel="noopener noreferrer">
-                        <i class="fab fa-whatsapp"></i>
-                        <div>
-                            <h3>WhatsApp</h3>
-                            <p id="contact-whatsapp-label">+2349129324801</p>
-                        </div>
-                    </a>
-                    <a class="contact-item" id="contact-email" href="mailto:bamiebot@gmail.com">
-                        <i class="fas fa-envelope"></i>
-                        <div>
-                            <h3>Email</h3>
-                            <p id="contact-email-label">bamiebot@gmail.com</p>
-                        </div>
-                    </a>
-                    <a class="contact-item" id="contact-twitter" href="https://twitter.com/bamietech_dev" target="_blank" rel="noopener noreferrer">
-                        <i class="fab fa-twitter"></i>
-                        <div>
-                            <h3>Twitter</h3>
-                            <p id="contact-twitter-label">@bamietech_dev</p>
-                        </div>
-                    </a>
-                    <a class="contact-item" id="contact-facebook" href="https://facebook.com/IbrahimBamidele" target="_blank" rel="noopener noreferrer">
-                        <i class="fab fa-facebook"></i>
-                        <div>
-                            <h3>Facebook</h3>
-                            <p id="contact-facebook-label">Ibrahim Bamidele</p>
-                        </div>
-                    </a>
-                </div>
-
-                <div class="contact-form-wrap" data-reveal>
-                    <form id="contactForm" class="contact-form">
-                        <div class="form-group">
-                            <label for="name">Name</label>
-                            <input type="text" id="name" name="name" placeholder="Your name" required>
-                        </div>
-                        <div class="form-group">
-                            <label for="email">Email</label>
-                            <input type="email" id="email" name="email" placeholder="you@example.com" required>
-                        </div>
-                        <div class="form-group">
-                            <label for="message">Message</label>
-                            <textarea id="message" name="message" rows="5" placeholder="Tell me about your project" required></textarea>
-                        </div>
-                        <button type="submit" class="btn btn-primary">Send Message</button>
-                    </form>
-                </div>
-            </div>
-        </div>
-    </section>
+        </section>
+    </main>
 
     <footer class="footer">
         <div class="container footer-shell">
-            <a href="#home" class="footer-logo" id="footer-brand">Bamietech<span>Dev</span></a>
-            <div class="footer-links">
-                <a href="#home">Home</a>
-                <a href="#experience">Experience</a>
-                <a href="#projects">Projects</a>
-                <a href="#status">Status</a>
-                <a href="#contact">Contact</a>
+            <div class="footer-brand-col">
+                <a href="#home" class="footer-logo" id="footer-brand">Bamietech<span>Dev</span></a>
+                <p class="footer-tagline">Software Engineer · AI Builder &amp; Tinkerer</p>
             </div>
-            <div class="footer-social">
-                <a href="https://wa.me/2349129324801" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp" id="footer-whatsapp"><i class="fab fa-whatsapp"></i></a>
-                <a href="https://twitter.com/bamietechdev" target="_blank" rel="noopener noreferrer" aria-label="Twitter" id="footer-twitter"><i class="fab fa-twitter"></i></a>
-                <a href="https://facebook.com/IbrahimBamidele" target="_blank" rel="noopener noreferrer" aria-label="Facebook" id="footer-facebook"><i class="fab fa-facebook"></i></a>
-                <a href="https://github.com/bamiebot-maker/" target="_blank" rel="noopener noreferrer" aria-label="GitHub" id="footer-github"><i class="fab fa-github"></i></a>
+            <div class="footer-columns">
+                <div class="footer-col">
+                    <h4>Explore</h4>
+                    <a href="#about">About</a>
+                    <a href="#projects">Projects</a>
+                    <a href="#experience">Experience</a>
+                    <a href="#skills">Skills</a>
+                </div>
+                <div class="footer-col">
+                    <h4>Connect</h4>
+                    <a href="https://wa.me/2349129324801" target="_blank" rel="noopener noreferrer" id="footer-whatsapp">WhatsApp</a>
+                    <a href="https://twitter.com/bamietech_dev" target="_blank" rel="noopener noreferrer" id="footer-twitter">Twitter</a>
+                    <a href="https://facebook.com/IbrahimBamidele" target="_blank" rel="noopener noreferrer" id="footer-facebook">Facebook</a>
+                    <a href="https://github.com/bamiebot-maker/" target="_blank" rel="noopener noreferrer" id="footer-github">GitHub</a>
+                </div>
             </div>
         </div>
-        <p class="footer-copy">&copy; <span id="year">2026</span> Ibrahim Sobur Bamidele. All rights reserved.</p>
+        <div class="container footer-bottom">
+            <p class="footer-copy">&copy; <span id="year">2026</span> Ibrahim Sobur Bamidele.</p>
+            <p class="footer-copy">Built with AI &amp; code.</p>
+        </div>
     </footer>
 
-    <div class="floating-cta" id="floatingCta">
-        <button class="cta-button" aria-label="Open hire options">
-            <i class="fas fa-briefcase"></i>
-            <span>Hire</span>
-        </button>
-        <div class="cta-options" id="ctaOptions">
-            <a href="https://wa.me/2349129324801" target="_blank" rel="noopener noreferrer" class="cta-option" id="cta-whatsapp">
-                <i class="fab fa-whatsapp"></i>
-                <span>WhatsApp</span>
-            </a>
-            <a href="mailto:bamiebot@gmail.com" class="cta-option" id="cta-email">
-                <i class="fas fa-envelope"></i>
-                <span>Email</span>
-            </a>
-            <a href="#contact" class="cta-option">
-                <i class="fas fa-comment"></i>
-                <span>Contact Form</span>
-            </a>
-        </div>
-    </div>
-
-    <button class="back-to-top" id="backToTop" aria-label="Back to top">
-        <i class="fas fa-chevron-up"></i>
+    <button type="button" class="back-to-top" id="backToTop" aria-label="Back to top">
+        <i class="fas fa-chevron-up" aria-hidden="true"></i>
     </button>
 
-    <script src="content-store.js"></script>
-    <script src="script.js"></script>
+    <script src="content-store.js?v=3.0"></script>
+    <script src="script.js?v=3.0"></script>
 </body>
 </html>

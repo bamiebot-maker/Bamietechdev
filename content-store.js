@@ -1,27 +1,40 @@
 (() => {
-    const STORAGE_KEY = 'bamietech_portfolio_content';
+    const STORAGE_KEY = 'bamietech_portfolio_content_v5';
     const LEGACY_STORAGE_KEYS = [
+        'bamietech_portfolio_content',
         'bamietech_portfolio_content_v3',
         'bamietech_portfolio_content_v2',
         'bamietech_portfolio_content_v1'
     ];
 
+    const RETIRED_PROJECT_IDS = new Set([
+        'owlvault',
+        'fud-security-portal',
+        'fudblo',
+        'cognitivia',
+        'push-or-pass',
+        'silentcall',
+        'kestrelpay',
+        'spoovault'
+    ]);
+
     const DEFAULT_CONTENT = {
         profile: {
             brandName: 'BamietechDev',
             fullName: 'Ibrahim Sobur Bamidele',
-            heroTag: 'Open to product + Web3 collaborations',
-            roleLine: 'Software Engineer | Web Developer',
-            heroDescription: 'I build secure, high-performance web applications, robust APIs, and interactive user experiences across Web2 and Web3, utilizing Solidity for smart contract integrations and AI prompt workflows to optimize delivery.',
+            heroTag: 'Open to product, AI & Web3 builds',
+            roleLine: 'Software Engineer · AI Builder & Tinkerer',
+            heroHeadline: 'I build real products with AI & code.',
+            heroDescription: 'I am a software engineer and tinkerer who builds with AI every day—turning everyday ideas across Web2 and Web3 into simple, usable products people can actually rely on.',
             aboutParagraphs: [
-                'I am Ibrahim Sobur Bamidele, a software engineer from Ekiti State, Nigeria. I lived in Akure and currently study in Dutse while building useful systems across Web2 and Web3.',
-                'I focus on shipping practical products where backend logic, frontend clarity, smart contracts, and AI prompt workflows connect cleanly. Every build targets reliability first, then scale.',
-                'Outside core development, I mentor peers and lead teams in hackathons and community technical spaces.'
+                'I am Ibrahim Sobur Bamidele, a final-year Software Engineering student from Ekiti State, Nigeria—having lived in Akure and now building out of Dutse.',
+                'I love tinkering with AI tools and modern web tech to move fast from rough ideas to working products—whether that means helping restaurants take direct orders, helping schools run online, or making Web3 feel invisible to everyday users.',
+                'Beyond shipping apps, I have completed a 6-month software engineering internship at Northdemy Limited, learn Product Management at IDICE StackStart, and lead student developer teams in hackathons.'
             ],
             stats: [
-                { value: '10+', label: 'Shipped projects' },
-                { value: '3+', label: 'Years of building' },
-                { value: '24/7', label: 'Iteration mindset' }
+                { value: '18+', label: 'Products shipped & building' },
+                { value: '3+', label: 'Years of tinkering & code' },
+                { value: '6+', label: 'Hackathons & OSS sprints' }
             ]
         },
         contact: {
@@ -45,71 +58,210 @@
             resumeUrl: 'assets/Ibrahim_Sobur_Bamidele_Resume.pdf'
         },
         availability: [
-            'Freelance: Open for product builds and feature delivery.',
-            'Collaboration: Open to startup and hackathon teams.',
-            'Best-fit work: Full-stack products, Web3 integrations, rapid MVP launches.'
+            'Freelance & Product Builds: Helping founders and businesses launch fast, reliable web apps.',
+            'AI Tinkering & Rapid MVPs: Turning rough concepts into testable products in days, not months.',
+            'Web3 & Startup Squads: Open to collaborative engineering, product fellowships, and hackathons.'
         ],
         projects: [
             {
-                id: 'owlvault',
-                name: 'Owlvault',
-                description: 'Secure digital vault application for transferring digital data and managing sensitive information.',
-                status: 'live',
-                track: 'Security App',
-                imageUrl: 'img/projects/owlvault.jpg',
-                liveUrl: 'https://owl-vault.vercel.app/',
-                repoUrl: '',
-                tags: ['Security', 'Web App', 'Production']
+                id: 'rorder',
+                name: 'Rorder',
+                description: 'Helps restaurants take online food orders directly from customers without losing commissions to delivery apps, while keeping the kitchen and delivery riders in sync.',
+                status: 'pilot',
+                category: 'saas',
+                track: 'SaaS',
+                imageUrl: 'img/projects/rorder.jpg',
+                liveUrl: '',
+                repoUrl: 'https://github.com/bits-agency/rorder',
+                tags: ['Direct Ordering', 'Kitchen & Riders', 'Zero Commission']
             },
             {
-                id: 'logie-app',
-                name: 'Logie App',
-                description: 'Rental apartment management system currently in development with management-focused workflows.',
+                id: 'echoed',
+                name: 'EchoEd',
+                description: 'Gives Nigerian nursery, primary, and secondary schools their own online portal for admissions, school fee receipts, report cards, and parent updates.',
                 status: 'building',
-                track: 'PropTech',
-                imageUrl: 'img/projects/logie.jpg',
+                category: 'saas',
+                track: 'SaaS',
+                imageUrl: 'img/projects/echoed.svg',
                 liveUrl: '',
-                repoUrl: 'https://github.com/bamiebot-maker/lodgie-hostel-app',
-                tags: ['In Progress', 'Rental System', 'Backend Logic']
+                repoUrl: 'https://github.com/bits-agency/EchoEd',
+                tags: ['School SaaS', '15-Day Trial', 'Bursary & Results']
+            },
+            {
+                id: 'mims',
+                name: 'MIMS',
+                description: 'Official school website and digital portal for MSSN Islamic Model Schools Akure, helping parents and staff handle admissions, results, fees, and announcements online.',
+                status: 'live',
+                category: 'saas',
+                track: 'EdTech',
+                imageUrl: 'img/projects/mims.jpg',
+                liveUrl: 'https://mims.sch.ng',
+                repoUrl: '',
+                tags: ['Live School', 'Admissions', 'Parent Portal']
+            },
+            {
+                id: 'servant',
+                name: 'Servant',
+                description: 'Connects busy individuals and families abroad with trusted local runners for everyday errands, releasing payment safely only after delivery is confirmed.',
+                status: 'building',
+                category: 'saas',
+                track: 'Marketplace',
+                imageUrl: 'img/projects/servant.jpg',
+                liveUrl: 'https://servant-errand-app.web.app',
+                repoUrl: '',
+                tags: ['Errands', 'Preview Live', 'In Progress']
+            },
+            {
+                id: 'kweze',
+                name: 'Kweze',
+                description: 'Helps market traders and savings groups run fair, transparent group savings together using simple voice commands while protecting their money against inflation.',
+                status: 'building',
+                category: 'web3',
+                track: 'Web3',
+                imageUrl: 'img/projects/kweze.jpg',
+                liveUrl: 'https://kweze.web.app',
+                repoUrl: 'https://github.com/bamiebot-maker/kweze',
+                tags: ['Group Savings', 'Voice-First', 'Web3']
+            },
+            {
+                id: 'ogalandlord',
+                name: 'OgaLandlord',
+                description: 'Protects rental caution deposits so landlords cannot unfairly withhold refunds while tenants earn steady returns over the course of their lease.',
+                status: 'live',
+                category: 'web3',
+                track: 'Web3',
+                imageUrl: 'img/projects/ogalandlord.jpg',
+                liveUrl: 'https://ogalandlord.web.app',
+                repoUrl: 'https://github.com/bamiebot-maker/ogalanlod',
+                tags: ['Rent Protection', 'Escrow', 'Web3']
+            },
+            {
+                id: 'ipin',
+                name: 'IPIN',
+                description: 'Makes group dining stress-free by letting friends open a shared link, pick what they ordered, and pay their exact share directly without one person chasing transfers.',
+                status: 'live',
+                category: 'web3',
+                track: 'Web3',
+                imageUrl: 'img/projects/ipin.jpg',
+                liveUrl: 'https://ipin.web.app',
+                repoUrl: 'https://github.com/bamiebot-maker/ipin',
+                tags: ['Bill Splitting', 'Receipt Check', 'Web3']
+            },
+            {
+                id: 'kofu',
+                name: 'Kofu',
+                description: 'Turns everyday written promises and work agreements between two people into tracked commitments that pay out automatically once the work is delivered.',
+                status: 'live',
+                category: 'web3',
+                track: 'Web3',
+                imageUrl: 'img/projects/kofu.jpg',
+                liveUrl: 'https://kofu-stellar.web.app/',
+                repoUrl: 'https://github.com/spoo-vault/kofu',
+                tags: ['Agreements', 'Auto Payout', 'Web3']
+            },
+            {
+                id: 'kpay',
+                name: 'Kpay',
+                description: 'Lets users set simple payment rules ahead of time—such as paying on a chosen date or when fees are lowest—so transfers happen automatically.',
+                status: 'live',
+                category: 'web3',
+                track: 'Web3',
+                imageUrl: 'img/projects/kpay.jpg',
+                liveUrl: 'https://kpay-stellar.web.app/',
+                repoUrl: 'https://github.com/bamiebot-maker/kpay',
+                tags: ['Scheduled Pay', 'Automation', 'Web3']
+            },
+            {
+                id: 'hierkey',
+                name: 'Hierkey',
+                description: 'A private digital vault for important documents and assets that stays under your control while active and safely passes access to trusted family members in an emergency.',
+                status: 'live',
+                category: 'web3',
+                track: 'Web3',
+                imageUrl: 'img/projects/hierkey.jpg',
+                liveUrl: 'https://hierkey.web.app',
+                repoUrl: 'https://github.com/bamiebot-maker/hierkey',
+                tags: ['Digital Vault', 'Inheritance', 'Web3']
+            },
+            {
+                id: 'p-zeh',
+                name: 'p-zeh',
+                description: 'Brings the Nigerian party money-spraying tradition online so guests can spray from their phones and watch celebrations appear live on the venue big screen.',
+                status: 'live',
+                category: 'web3',
+                track: 'Web3',
+                imageUrl: 'img/projects/pzeh.jpg',
+                liveUrl: 'https://pee-zeh.web.app',
+                repoUrl: '',
+                tags: ['Live Events', 'Instant Payout', 'Web3']
+            },
+            {
+                id: 'yosu',
+                name: 'YOSU Portal',
+                description: 'Official student union portal for the Yoruba Students’ Union (FUD Chapter), sharing union news, constitution access, leadership directory, and member registration.',
+                status: 'live',
+                category: 'campus',
+                track: 'Community',
+                imageUrl: 'img/projects/yosu.jpg',
+                liveUrl: 'https://yosufud.org.ng',
+                repoUrl: 'https://github.com/bamiebot-maker/yosu',
+                tags: ['Student Portal', 'Governance', 'Membership']
+            },
+            {
+                id: 'mynavio',
+                name: 'MyNavio',
+                description: 'Helps university students locate buildings on campus quickly and access course handouts, study resources, and student marketplace listings in one place.',
+                status: 'live',
+                category: 'campus',
+                track: 'Campus',
+                imageUrl: 'img/projects/mynavio.jpg',
+                liveUrl: 'https://mynavio.web.app',
+                repoUrl: 'https://github.com/bamiebot-maker/myfudnavio',
+                tags: ['Campus Map', 'Handouts', 'Student Life']
             },
             {
                 id: 'bamiedata',
                 name: 'Bamiedata',
-                description: 'VTU platform for seamless airtime and data transactions with customer service focus.',
+                description: 'Mobile app for fast, everyday airtime top-ups, data bundles, and utility bill payments with simple customer support.',
                 status: 'live',
-                track: 'Commerce',
+                category: 'saas',
+                track: 'Android App',
                 imageUrl: 'img/projects/bamiedata.jpg',
-                liveUrl: 'https://bamiedata.com.ng',
-                repoUrl: '',
-                tags: ['VTU', 'E-commerce', 'Operations']
+                liveUrl: 'https://github.com/Coach-Bamie/app.bamiedata/releases/download/v1.0/Bamiedata_1_1.0.1.apk',
+                repoUrl: 'https://github.com/Coach-Bamie/app.bamiedata/releases/tag/v1.0',
+                installApp: true,
+                tags: ['Android APK', 'Airtime & Data', 'Direct Install']
             },
             {
-                id: 'fud-security-portal',
-                name: 'FUD Security Portal',
-                description: 'Security portal for Federal University Dutse designed to improve campus safety workflows.',
-                status: 'pilot',
-                track: 'Gov / Edu',
-                imageUrl: 'img/projects/fud-security.jpg',
-                liveUrl: '',
-                repoUrl: '',
-                tags: ['Security', 'University', 'Internal Use']
-            },
-            {
-                id: 'fudblo',
-                name: 'FudBlo',
-                description: 'Campus navigation system for Federal University Dutse to reduce friction for movement and orientation.',
+                id: 'abovert',
+                name: 'AboVert',
+                description: 'Lets farmers and gardeners snap a plant leaf to spot diseases early and get practical steps to protect their crops before damage spreads.',
                 status: 'live',
-                track: 'Navigation',
-                imageUrl: 'img/projects/fudmap.jpg',
-                liveUrl: 'https://fudblo.onrender.com/',
-                repoUrl: '',
-                tags: ['Mapping', 'University', 'Public Access']
+                category: 'ai',
+                track: 'AI & AgriTech',
+                imageUrl: 'img/projects/abovert.png',
+                liveUrl: 'https://abovert.web.app',
+                repoUrl: 'https://github.com/bamiebot-maker/AboVert',
+                tags: ['AI', 'Plant Health', 'AgriTech']
+            },
+            {
+                id: 'cholerai',
+                name: 'Cholerai',
+                description: 'Early cholera risk and symptom checker built to help communities and health responders spot warning signs faster.',
+                status: 'live',
+                category: 'ai',
+                track: 'AI & Health',
+                imageUrl: 'img/projects/cholerai.png',
+                liveUrl: 'https://chorai.web.app',
+                repoUrl: 'https://github.com/bamiebot-maker/cholerai',
+                tags: ['AI', 'HealthTech', 'Early Detection']
             },
             {
                 id: 'mindpal',
                 name: 'Mindpal',
-                description: 'AI-powered mental wellness application focused on personalized support and guided interactions.',
+                description: 'Guided mental wellness companion offering friendly check-ins and supportive daily reflections.',
                 status: 'pilot',
+                category: 'ai',
                 track: 'AI Wellness',
                 imageUrl: 'img/projects/mindpal.jpg',
                 liveUrl: 'https://bit.ly/mind_pal/',
@@ -117,231 +269,151 @@
                 tags: ['AI', 'Wellness', 'Prototype']
             },
             {
-                id: 'kestrelpay',
-                name: 'Kestrelpay',
-                description: 'Web3 dApp for secure crypto transactions, currently being improved from hackathon build to stronger product version.',
+                id: 'logie-app',
+                name: 'Logie App',
+                description: 'Student hostel and rental apartment management platform designed to simplify room listings, rent tracking, and tenant records.',
                 status: 'building',
-                track: 'Web3 dApp',
-                imageUrl: 'img/projects/kestrelpay.jpg',
+                category: 'saas',
+                track: 'PropTech',
+                imageUrl: 'img/projects/logie.jpg',
                 liveUrl: '',
-                repoUrl: 'https://github.com/bamiebot-maker/kestrelpay',
-                tags: ['Web3', 'Blockchain', 'Hackathon']
-            },
-            {
-                id: 'spoovault',
-                name: 'SpooVault',
-                description: "SpooVault secures critical documents for everyday control while you're alive, with guardian-governed emergency and inheritance release when needed.",
-                status: 'live',
-                track: 'Document Security',
-                imageUrl: 'img/projects/spoovault.png',
-                liveUrl: 'https://spoolvault.web.app',
-                repoUrl: 'https://github.com/bamiebot-maker/spoovault',
-                tags: ['Security', 'Document Vault', 'Web App']
-            },
-            {
-                id: 'silentcall',
-                name: 'SilentCall',
-                description: 'Privacy-focused communication project currently in active build phase.',
-                status: 'building',
-                track: 'Privacy Communication',
-                imageUrl: 'img/projects/silentcall.svg',
-                liveUrl: '',
-                repoUrl: 'https://github.com/bamiebot-maker/silentcall',
-                tags: ['Building', 'Privacy', 'Communication']
-            },
-            {
-                id: 'abovert',
-                name: 'AboVert',
-                description: 'AboVert is a smart plant-health app that instantly scans plants to detect existing diseases and predict potential viral infections. It helps farmers and gardeners identify problems early and protect plants before damage spreads.',
-                status: 'live',
-                track: 'AgriTech AI',
-                imageUrl: 'img/projects/abovert.png',
-                liveUrl: 'https://abovert.web.app',
-                repoUrl: 'https://github.com/bamiebot-maker/AboVert',
-                tags: ['Plant Health', 'Disease Detection', 'AI']
-            },
-            {
-                id: 'mynavio',
-                name: 'MyNavio',
-                description: 'Campus navigator map with handouts and essential resources for students.',
-                status: 'live',
-                track: 'Campus Navigation',
-                imageUrl: 'img/projects/mynavio.png',
-                liveUrl: 'https://mynavio.web.app',
-                repoUrl: 'https://github.com/bamiebot-maker/myfudnavio',
-                tags: ['Campus Map', 'Resources', 'Student Tools']
-            },
-            {
-                id: 'cognitivia',
-                name: 'Cognitivia',
-                description: 'Cognitivia is a frontend-only web app that turns notes into flashcards and quizzes, runs study sessions, and tracks progress over time with local persistence.',
-                status: 'live',
-                track: 'EdTech',
-                imageUrl: 'img/projects/cognitivia.png',
-                liveUrl: 'https://cognitivia.web.app',
-                repoUrl: 'https://github.com/bamiebot-maker/Cognitivia',
-                tags: ['Flashcards', 'Quizzes', 'Study Tracker']
-            },
-            {
-                id: 'cholerai',
-                name: 'Cholerai',
-                description: 'Cholera detection platform powered by data and designed for early cholera detection.',
-                status: 'live',
-                track: 'HealthTech',
-                imageUrl: 'img/projects/cholerai.png',
-                liveUrl: 'https://chorai.web.app',
-                repoUrl: 'https://github.com/bamiebot-maker/cholerai',
-                tags: ['Health AI', 'Early Detection', 'Data-driven']
-            },
-            {
-                id: 'push-or-pass',
-                name: 'Push or Pass',
-                description: "A community-driven daily game where your votes shape tomorrow's challenge. Vote today, play tomorrow.",
-                status: 'live',
-                track: 'Social Game',
-                imageUrl: 'img/projects/push-or-pass.svg',
-                liveUrl: 'https://push-or-pass.vercel.app',
-                repoUrl: 'https://github.com/bamiebot-maker/push-or-pass',
-                tags: ['Community', 'Daily Challenge', 'Voting']
+                repoUrl: 'https://github.com/bamiebot-maker/lodgie-hostel-app',
+                tags: ['Hostels', 'Rentals', 'In Progress']
             }
         ],
         achievements: [
-            {
-                id: 'owner-bamiedata',
-                title: 'Owner of Bamiedata',
-                description: 'Founded and manage a VTU platform serving customers across regions.'
-            },
-            {
-                id: 'team-leader-eagle-devs',
-                title: 'Team Leader at Eagle Devs',
-                description: 'Lead developer teams in hackathon competitions and delivery sprints.'
-            },
-            {
-                id: 'top-devcrib-alpha',
-                title: 'Top 1 (DevCrib Alpha)',
-                description: 'Ranked top position within DevCrib Community at Federal University Dutse.'
-            },
-            {
-                id: 'member-gdg-fud',
-                title: 'Member, GDG FUD',
-                description: 'Active member in Google Developer Group community activities.'
-            },
-            {
-                id: 'fessu-senator',
-                title: 'FESSU Senator, FUD',
-                description: 'Represented Federal University Dutse in student governance leadership.'
-            },
-            {
-                id: 'secretary-general-msso',
-                title: 'Secretary General, MSSO B-Zone',
-                description: 'Coordinated administration and leadership execution for zonal operations.'
-            },
             {
                 id: 'ach-blockdag',
                 title: 'Winner, BlockDAG Buildathon',
                 description: 'First place winner in the BlockDAG ecosystem buildathon.'
             },
             {
-                id: 'ach-devcrib-top2',
-                title: 'Top 2 Developer – Devcrib',
-                description: 'Recognized as one of the top 2 active developer community members.'
+                id: 'owner-bamiedata',
+                title: 'Founder of Bamiedata',
+                description: 'Built and launched an Android VTU app serving daily airtime and data users.'
+            },
+            {
+                id: 'team-leader-eagle-devs',
+                title: 'Team Leader at Eagle Devs',
+                description: 'Lead student developer teams across product builds and rapid hackathon sprints.'
+            },
+            {
+                id: 'top-devcrib-alpha',
+                title: 'Top 1 (DevCrib Alpha) & Top 2 DevCrib',
+                description: 'Recognized among the leading student builders in the DevCrib community at FUD.'
+            },
+            {
+                id: 'fessu-senator',
+                title: 'FESSU Senator, Federal University Dutse',
+                description: 'Represented Ekiti students in student governance and leadership initiatives.'
+            },
+            {
+                id: 'secretary-general-msso',
+                title: 'Secretary General, MSSO B-Zone',
+                description: 'Coordinated administration and execution across zonal student operations.'
+            },
+            {
+                id: 'member-gdg-fud',
+                title: 'Active Member, GDG FUD',
+                description: 'Collaborating and mentoring peers through Google Developer Group events.'
             },
             {
                 id: 'ach-se-hub',
                 title: 'Software Engineering (Programming Hub)',
-                description: 'Certified software engineering graduate from Programming Hub.'
+                description: 'Certified in software engineering fundamentals.'
             },
             {
                 id: 'ach-tribex',
                 title: 'Tribe X Full Stack Dev Training',
-                description: 'Graduated from intensive Tribe X web development bootcamp.'
+                description: 'Graduated from intensive Tribe X web development training.'
             },
             {
                 id: 'ach-huawei',
                 title: 'Huawei AI Bootcamp',
-                description: 'Completed specialized AI concepts and models training.'
+                description: 'Completed specialized training in AI concepts and practical applications.'
             },
             {
                 id: 'ach-boosha',
                 title: 'Boosha Certification',
-                description: 'Certified blockchain developer and participant.'
+                description: 'Certified blockchain developer and ecosystem participant.'
             }
         ],
         education: [
             {
                 id: 'fud-software',
                 icon: 'fas fa-graduation-cap',
-                title: 'Software Engineering',
+                title: 'B.Sc. Software Engineering',
                 institution: 'Federal University Dutse',
-                duration: 'Penultimate Student'
+                duration: 'Final Year Student'
+            },
+            {
+                id: 'idice-pm',
+                icon: 'fas fa-compass',
+                title: 'Product Management Fellowship',
+                institution: 'IDICE StackStart',
+                duration: 'Ongoing'
             },
             {
                 id: 'trybe-bootcamp',
                 icon: 'fas fa-laptop-code',
-                title: 'Web Development',
+                title: 'Full-Stack Web Development',
                 institution: 'Trybe_X Bootcamp',
                 duration: '2024'
             },
             {
-                id: 'codebro-youtube',
-                icon: 'fab fa-youtube',
-                title: 'Codebro Tutorials',
-                institution: 'Self-paced Learning',
-                duration: 'Ongoing'
-            },
-            {
-                id: 'udemy-courses',
-                icon: 'fas fa-book',
-                title: 'Udemy Courses',
-                institution: 'Various Instructors',
-                duration: 'Self-paced Learning'
-            },
-            {
-                id: 'w3schools-practice',
-                icon: 'fas fa-globe',
-                title: 'W3Schools Practice',
-                institution: 'Online Resource',
-                duration: 'Continuous'
-            },
-            {
-                id: 'opectrat-ai',
+                id: 'huawei-ai',
                 icon: 'fas fa-robot',
-                title: 'Opectrat AI Learning',
-                institution: 'AI Education Platform',
+                title: 'Huawei AI Bootcamp',
+                institution: 'Huawei ICT Academy',
                 duration: '2025'
+            },
+            {
+                id: 'boosha-web3',
+                icon: 'fas fa-cubes',
+                title: 'Blockchain Developer Track',
+                institution: 'Boosha Certification',
+                duration: 'Certified'
             }
         ],
         experience: [
+            {
+                id: 'exp-idice',
+                role: 'Product Management Fellow',
+                company: 'IDICE StackStart',
+                duration: 'Current',
+                bullets: [
+                    'Learning user discovery, product roadmapping, prioritization, and go-to-market thinking.',
+                    'Applying structured product management frameworks alongside hands-on AI & software building.'
+                ]
+            },
+            {
+                id: 'exp-northdemy',
+                role: 'Software Development Intern (SIWES / IT)',
+                company: 'Northdemy Limited',
+                duration: 'Completed · 6 Months',
+                bullets: [
+                    'Completed a 6-month industrial training placement contributing to real-world web products.',
+                    'Built user-facing features, documented API contracts and changelogs, and collaborated across frontend and backend teams.'
+                ]
+            },
             {
                 id: 'exp-kindlepath',
                 role: 'Software Developer',
                 company: 'KindlePath Initiative',
                 duration: '2026 - Present',
                 bullets: [
-                    'Developed and maintained modern, highly responsive web applications.',
-                    'Collaborated with cross-functional teams to build custom software projects.',
-                    'Implemented frontend solutions and optimized application features for performance.'
-                ]
-            },
-            {
-                id: 'exp-northdemy',
-                role: 'SIWES Intern (Software Development)',
-                company: 'Northdemy Limited',
-                duration: '2026 - Present',
-                bullets: [
-                    'Currently undergoing intensive industrial software engineering training.',
-                    'Actively contributing to full-stack software development pipelines.',
-                    'Supporting web application builds and integrating AI-related workflows.'
+                    'Built and maintained responsive web applications with clean, accessible user experiences.',
+                    'Collaborated with cross-functional teammates to ship custom digital products on schedule.'
                 ]
             },
             {
                 id: 'exp-drips-grantfox',
-                role: 'Open Source Contributor',
+                role: 'Open Source & Web3 Contributor',
                 company: 'Drips & Grantfox',
                 duration: '2025 - Present',
                 bullets: [
-                    'Contributed to decentralized funding protocols and ecosystem infrastructure tools.',
-                    'Collaborated with global developer communities on code reviews, features, and optimization.'
+                    'Contributed features and bug fixes across decentralized funding and Web3 ecosystem repositories.',
+                    'Collaborated with maintainers on pull requests, testing, and African payment tooling.'
                 ]
             }
         ]
@@ -364,51 +436,37 @@
         const repoUrl = slugify(project && project.repoUrl);
         const haystack = `${id} ${name} ${liveUrl} ${repoUrl}`;
 
-        if (haystack.includes('spoovault') || haystack.includes('spoolvault')) return 'spoovault';
+        if (haystack.includes('rorder')) return 'rorder';
+        if (haystack.includes('echoed')) return 'echoed';
+        if (haystack.includes('mims')) return 'mims';
+        if (haystack.includes('servant')) return 'servant';
+        if (haystack.includes('kweze')) return 'kweze';
+        if (haystack.includes('ogalandlord') || haystack.includes('ogalanlod')) return 'ogalandlord';
+        if (haystack.includes('ipin')) return 'ipin';
+        if (haystack.includes('kofu')) return 'kofu';
+        if (haystack.includes('kpay')) return 'kpay';
+        if (haystack.includes('hierkey')) return 'hierkey';
+        if (haystack.includes('pzeh') || haystack.includes('peezeh')) return 'p-zeh';
+        if (haystack.includes('yosu')) return 'yosu';
         if (haystack.includes('mynavio') || haystack.includes('myfudnavio')) return 'mynavio';
+        if (haystack.includes('bamiedata')) return 'bamiedata';
         if (haystack.includes('abovert')) return 'abovert';
         if (haystack.includes('cholerai') || haystack.includes('chorai')) return 'cholerai';
+        if (haystack.includes('mindpal')) return 'mindpal';
+        if (haystack.includes('logie') || haystack.includes('lodgie')) return 'logie-app';
+        if (haystack.includes('spoovault') || haystack.includes('spoolvault')) return 'spoovault';
         if (haystack.includes('kestrelpay')) return 'kestrelpay';
-        if (haystack.includes('silentcall')) return 'silentcall';
+        if (haystack.includes('owlvault')) return 'owlvault';
+        if (haystack.includes('fudsecurity')) return 'fud-security-portal';
+        if (haystack.includes('cognitivia')) return 'cognitivia';
         if (haystack.includes('pushorpass')) return 'push-or-pass';
+        if (haystack.includes('silentcall')) return 'silentcall';
         if (haystack.includes('fudblo')) return 'fudblo';
-        return '';
-    };
-
-    const ensureOriginInAboutParagraphs = (paragraphs) => {
-        const items = ensureArray(paragraphs).filter(Boolean).slice(0, 3);
-        const originLine = 'I am Ibrahim Sobur Bamidele, a software engineer from Ekiti State, Nigeria. I lived in Akure and currently study in Dutse while building useful systems across Web2 and Web3.';
-        const hasOrigin = items.some((item) => {
-            const normalized = String(item || '').toLowerCase();
-            return normalized.includes('ekiti') || normalized.includes('akure') || normalized.includes('dutse');
-        });
-
-        if (hasOrigin) {
-            return items;
-        }
-
-        return [originLine, ...items].slice(0, 3);
+        return id || '';
     };
 
     const sanitizeProjects = (projects) => ensureArray(projects)
-        .filter((project) => project && getCanonicalProjectKey(project) !== 'fudblo');
-
-    const getStoredRawContent = () => {
-        const candidateKeys = [STORAGE_KEY, ...LEGACY_STORAGE_KEYS];
-        for (const key of candidateKeys) {
-            const raw = localStorage.getItem(key);
-            if (!raw) {
-                continue;
-            }
-
-            if (key !== STORAGE_KEY) {
-                localStorage.setItem(STORAGE_KEY, raw);
-            }
-
-            return raw;
-        }
-        return null;
-    };
+        .filter((project) => project && !RETIRED_PROJECT_IDS.has(getCanonicalProjectKey(project)));
 
     const clearLegacyStorage = () => {
         LEGACY_STORAGE_KEYS.forEach((key) => localStorage.removeItem(key));
@@ -436,9 +494,6 @@
                     const index = list.findIndex(c => c.id === item.id);
                     if (index !== -1) {
                         list[index] = { ...item, ...list[index] };
-                        if (!list[index].imageUrl || list[index].imageUrl.includes('placeholder')) {
-                            list[index].imageUrl = item.imageUrl;
-                        }
                     }
                 }
             });
@@ -446,24 +501,14 @@
         };
 
         const profile = data.profile && typeof data.profile === 'object' ? data.profile : {};
-
-        if (profile.roleLine && (profile.roleLine.includes('AI Prompt') || profile.roleLine.includes('Web3 Solidity'))) {
-            profile.roleLine = DEFAULT_CONTENT.profile.roleLine;
-        }
-        if (profile.heroDescription && (profile.heroDescription.includes('practical blockchain') || !profile.heroDescription.includes('Solidity for smart'))) {
-            profile.heroDescription = DEFAULT_CONTENT.profile.heroDescription;
-        }
-        const useCustomAbout = Array.isArray(profile.aboutParagraphs);
-        const useCustomStats = Array.isArray(profile.stats);
-
         base.profile = {
             ...base.profile,
             ...profile,
-            aboutParagraphs: useCustomAbout
-                ? ensureOriginInAboutParagraphs(profile.aboutParagraphs)
-                : ensureOriginInAboutParagraphs(base.profile.aboutParagraphs),
-            stats: useCustomStats
-                ? ensureArray(profile.stats).slice(0, 3).map((item) => ({
+            aboutParagraphs: Array.isArray(profile.aboutParagraphs) && profile.aboutParagraphs.length
+                ? profile.aboutParagraphs.filter(Boolean).slice(0, 4)
+                : deepClone(base.profile.aboutParagraphs),
+            stats: Array.isArray(profile.stats) && profile.stats.length
+                ? profile.stats.slice(0, 3).map((item) => ({
                     value: (item && item.value) || '',
                     label: (item && item.label) || ''
                 }))
@@ -495,28 +540,25 @@
             }
         };
 
-        base.availability = Array.isArray(data.availability)
-            ? ensureArray(data.availability).filter(Boolean)
+        base.availability = Array.isArray(data.availability) && data.availability.length
+            ? data.availability.filter(Boolean)
             : deepClone(DEFAULT_CONTENT.availability);
 
         base.projects = Array.isArray(data.projects)
             ? sanitizeProjects(mergeListById(data.projects, DEFAULT_CONTENT.projects)).map((project) => {
                 const canonicalKey = getCanonicalProjectKey(project);
                 const id = canonicalKey || project.id || buildId('project');
-                const imageUrl = project.imageUrl || '';
-                const normalizedImageUrl = id === 'silentcall' && (!imageUrl || imageUrl === 'img/projects/silentcall.jpg')
-                    ? 'img/projects/silentcall.svg'
-                    : imageUrl;
-
                 return {
                     id,
                     name: project.name || 'Untitled Project',
                     description: project.description || '',
                     status: normalizeProjectStatus(project.status),
-                    track: project.track || '',
-                    imageUrl: normalizedImageUrl,
+                    category: project.category || 'saas',
+                    track: project.track || 'Product',
+                    imageUrl: project.imageUrl || '',
                     liveUrl: project.liveUrl || '',
                     repoUrl: project.repoUrl || '',
+                    installApp: Boolean(project.installApp),
                     tags: ensureArray(project.tags).filter(Boolean)
                 };
             })
@@ -555,19 +597,13 @@
 
     const getContent = () => {
         try {
-            const raw = getStoredRawContent();
+            const raw = localStorage.getItem(STORAGE_KEY);
+            clearLegacyStorage();
             if (!raw) {
                 return deepClone(DEFAULT_CONTENT);
             }
 
-            const normalized = normalizeContent(JSON.parse(raw));
-            const serialized = JSON.stringify(normalized);
-            if (serialized !== raw) {
-                localStorage.setItem(STORAGE_KEY, serialized);
-                clearLegacyStorage();
-            }
-
-            return normalized;
+            return normalizeContent(JSON.parse(raw));
         } catch (error) {
             console.error('Failed to parse portfolio content from storage:', error);
             return deepClone(DEFAULT_CONTENT);

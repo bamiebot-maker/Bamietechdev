@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 800" role="img" aria-label="EchoEd School Platform Preview">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#f7fbff"/>
+      <stop offset="55%" stop-color="#e3f3ff"/>
+      <stop offset="100%" stop-color="#fff1ea"/>
+    </linearGradient>
+    <linearGradient id="accent" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#0096cf"/>
+      <stop offset="100%" stop-color="#00c8ff"/>
+    </linearGradient>
+  </defs>
+  <rect width="1280" height="800" fill="url(#bg)"/>
+  <rect x="96" y="74" width="1088" height="652" rx="28" fill="#ffffff" stroke="#d5e8f8" stroke-width="2"/>
+  <rect x="96" y="74" width="1088" height="72" rx="28" fill="#04162e"/>
+  <rect x="96" y="118" width="1088" height="28" fill="#04162e"/>
+  <circle cx="144" cy="110" r="9" fill="#ff6f3c"/>
+  <circle cx="174" cy="110" r="9" fill="#f6b400"/>
+  <circle cx="204" cy="110" r="9" fill="#00b970"/>
+  <text x="242" y="118" fill="#ffffff" font-family="Segoe UI, Arial, sans-serif" font-size="22" font-weight="700">EchoEd — School Operations Platform</text>
+  <rect x="960" y="92" width="192" height="36" rx="18" fill="url(#accent)"/>
+  <text x="1056" y="116" text-anchor="middle" fill="#04162e" font-family="Segoe UI, Arial, sans-serif" font-size="15" font-weight="700">15-Day Free Trial</text>
+  <text x="150" y="232" fill="#0096cf" font-family="Segoe UI, Arial, sans-serif" font-size="18" font-weight="700" letter-spacing="2">ALL-IN-ONE SCHOOL PORTAL</text>
+  <text x="150" y="294" fill="#04162e" font-family="Segoe UI, Arial, sans-serif" font-size="46" font-weight="800">Run admissions, fees &amp; report</text>
+  <text x="150" y="348" fill="#04162e" font-family="Segoe UI, Arial, sans-serif" font-size="46" font-weight="800">cards from one clean school link.</text>
+  <rect x="150" y="405" width="305" height="236" rx="18" fill="#f3faff" stroke="#cbe9fa" stroke-width="2"/>
+  <text x="178" y="452" fill="#0096cf" font-family="Segoe UI, Arial, sans-serif" font-size="18" font-weight="700">Admin &amp; Bursary</text>
+  <text x="178" y="492" fill="#2c4466" font-family="Segoe UI, Arial, sans-serif" font-size="20">Fee schedules, instant</text>
+  <text x="178" y="522" fill="#2c4466" font-family="Segoe UI, Arial, sans-serif" font-size="20">receipts, and defaulters</text>
+  <text x="178" y="552" fill="#2c4466" font-family="Segoe UI, Arial, sans-serif" font-size="20">tracking per school wing.</text>
+  <rect x="488" y="405" width="305" height="236" rx="18" fill="#fff7f3" stroke="#ffd8c8" stroke-width="2"/>
+  <text x="516" y="452" fill="#ff6f3c" font-family="Segoe UI, Arial, sans-serif" font-size="18" font-weight="700">Teachers &amp; Grading</text>
+  <text x="516" y="492" fill="#2c4466" font-family="Segoe UI, Arial, sans-serif" font-size="20">Attendance logs, scores,</text>
+  <text x="516" y="522" fill="#2c4466" font-family="Segoe UI, Arial, sans-serif" font-size="20">and automated term</text>
+  <text x="516" y="552" fill="#2c4466" font-family="Segoe UI, Arial, sans-serif" font-size="20">report card generation.</text>
+  <rect x="826" y="405" width="305" height="236" rx="18" fill="#f2fbf7" stroke="#c4eedb" stroke-width="2"/>
+  <text x="854" y="452" fill="#00b970" font-family="Segoe UI, Arial, sans-serif" font-size="18" font-weight="700">Parents &amp; Students</text>
+  <text x="854" y="492" fill="#2c4466" font-family="Segoe UI, Arial, sans-serif" font-size="20">Online applications,</text>
+  <text x="854" y="522" fill="#2c4466" font-family="Segoe UI, Arial, sans-serif" font-size="20">verified fee receipts,</text>
+  <text x="854" y="552" fill="#2c4466" font-family="Segoe UI, Arial, sans-serif" font-size="20">and live school updates.</text>
+</svg>

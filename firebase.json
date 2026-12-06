@@ -4,7 +4,12 @@
     "ignore": [
       "firebase.json",
       "**/.*",
-      "**/node_modules/**"
+      "**/node_modules/**",
+      "admin.html",
+      "admin.js",
+      "admin.css",
+      "README.md",
+      "package-lock.json"
     ]
   }
 }
