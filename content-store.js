@@ -1,6 +1,7 @@
 (() => {
-    const STORAGE_KEY = 'bamietech_portfolio_content_v6';
+    const STORAGE_KEY = 'bamietech_portfolio_content_v7';
     const LEGACY_STORAGE_KEYS = [
+        'bamietech_portfolio_content_v6',
         'bamietech_portfolio_content_v5',
         'bamietech_portfolio_content',
         'bamietech_portfolio_content_v3',
@@ -78,13 +79,13 @@
             },
             {
                 id: 'echoed',
-                name: 'EchoEd',
+                name: 'echoEd',
                 description: 'Gives Nigerian nursery, primary, and secondary schools their own online portal for admissions, school fee receipts, report cards, and parent updates.',
-                status: 'building',
+                status: 'live',
                 category: 'saas',
                 track: 'SaaS',
-                imageUrl: 'img/projects/echoed.svg',
-                liveUrl: '',
+                imageUrl: 'img/projects/echoed.jpg',
+                liveUrl: 'https://echoed.bamietech.com.ng/',
                 repoUrl: 'https://github.com/bits-agency/EchoEd',
                 tags: ['School SaaS', '15-Day Trial', 'Bursary & Results']
             },

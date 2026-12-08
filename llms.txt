@@ -18,7 +18,7 @@
 
 ## Key Shipped Products
 - **Rorder** (https://github.com/bits-agency/rorder): Commission-free online ordering and kitchen/rider operations platform for Nigerian restaurants.
-- **EchoEd** (https://github.com/bits-agency/EchoEd): Multi-tenant school management SaaS for Nigerian nursery, primary, and secondary schools.
+- **echoEd** (https://echoed.bamietech.com.ng/ | https://github.com/bits-agency/EchoEd): Multi-tenant school management SaaS for Nigerian nursery, primary, and secondary schools.
 - **MIMS** (https://mims.sch.ng): Official school website and digital portal for MSSN Islamic Model Schools Akure, Ondo State.
 - **YOSU Portal** (https://yosufud.org.ng): Official student union portal for the Yoruba Students' Union, Federal University Dutse.
 - **MyNavio** (https://mynavio.web.app): Campus navigation and academic handout platform for university students.
