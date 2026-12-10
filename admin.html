@@ -3,216 +3,226 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Portfolio Admin | BamietechDev</title>
-    <link rel="stylesheet" href="admin.css">
+    <meta name="robots" content="noindex, nofollow">
+    <title>Admin &amp; Blog Studio | BamietechDev</title>
+    <link rel="shortcut icon" href="/favicon.ico">
+    <link rel="icon" type="image/png" sizes="48x48" href="/img/favicon-48.png">
+    <link rel="stylesheet" href="/admin.css?v=2.0">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/quill@2.0.3/dist/quill.snow.css">
 </head>
 <body>
-    <div class="admin-bg admin-grid" aria-hidden="true"></div>
-    <div class="admin-bg admin-glow-a" aria-hidden="true"></div>
-    <div class="admin-bg admin-glow-b" aria-hidden="true"></div>
-
     <main id="admin-login-shell" class="admin-login-shell">
         <section class="card login-card">
-            <p class="kicker">Private Access</p>
-            <h1>Admin Login</h1>
-            <p class="subtitle">Use your admin credentials to open the editor.</p>
+            <div>
+                <p class="kicker">BamietechDev CMS</p>
+                <h1>Admin Sign In</h1>
+                <p class="subtitle">Authenticate with your authorized Supabase admin account to write blog posts and manage media.</p>
+            </div>
 
-            <form id="admin-login-form" class="login-form" autocomplete="off">
+            <form id="admin-login-form" class="login-form">
                 <label class="field">
-                    <span>Username</span>
-                    <input type="text" id="login-username" placeholder="Username" required>
+                    <span>Admin Email</span>
+                    <input type="email" id="login-email" placeholder="bamiebot@gmail.com" autocomplete="email" required>
                 </label>
                 <label class="field">
                     <span>Password</span>
-                    <input type="password" id="login-password" placeholder="Password" required>
+                    <input type="password" id="login-password" placeholder="Enter your password" autocomplete="current-password" required>
                 </label>
-                <button type="submit" class="btn btn-primary"><i class="fas fa-lock-open"></i> Enter Admin Panel</button>
+                <button type="submit" id="login-submit" class="btn btn-primary">
+                    <i class="fas fa-lock-open" aria-hidden="true"></i>
+                    <span>Sign In</span>
+                </button>
             </form>
 
             <p id="login-message" class="admin-message" aria-live="polite"></p>
-            <a href="index.html" class="btn btn-secondary back-btn"><i class="fas fa-arrow-left"></i> Back to Site</a>
+            <a href="/" class="btn btn-secondary"><i class="fas fa-arrow-left" aria-hidden="true"></i> Back to Portfolio</a>
         </section>
     </main>
 
     <main class="admin-shell is-hidden" id="admin-app">
         <header class="admin-header card">
             <div>
-                <p class="kicker">No-Code Editor</p>
-                <h1>Portfolio Admin Panel</h1>
-                <p class="subtitle">Edit your details, projects, achievements, and links from here.</p>
+                <p class="kicker">Content Studio</p>
+                <h1>BamietechDev Admin</h1>
+                <p class="subtitle" id="admin-user-label">Signed in</p>
             </div>
             <div class="header-actions">
-                <a href="index.html" class="btn btn-secondary"><i class="fas fa-arrow-left"></i> Back to Site</a>
-                <button id="save-all" type="button" class="btn btn-primary"><i class="fas fa-floppy-disk"></i> Save All Changes</button>
-                <button id="logout-admin" type="button" class="btn btn-danger"><i class="fas fa-right-from-bracket"></i> Logout</button>
+                <a href="/blog" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">
+                    <i class="fas fa-newspaper" aria-hidden="true"></i> View Live Blog
+                </a>
+                <a href="/" class="btn btn-secondary">
+                    <i class="fas fa-arrow-left" aria-hidden="true"></i> Portfolio
+                </a>
+                <button id="logout-admin" type="button" class="btn btn-danger">
+                    <i class="fas fa-right-from-bracket" aria-hidden="true"></i> Sign Out
+                </button>
             </div>
         </header>
 
-        <section class="card note-card">
-            <p><strong>Local-Only Editor:</strong> Excluded from Firebase Hosting in <code>firebase.json</code>. Use this locally to preview edits or export JSON into <code>content-store.js</code> before pushing.</p>
-        </section>
+        <div class="admin-tabs">
+            <button type="button" class="tab-btn active" data-tab="blog-studio">
+                <i class="fas fa-pen-nib" aria-hidden="true"></i> Blog Studio (WYSIWYG)
+            </button>
+            <button type="button" class="tab-btn" data-tab="portfolio-json">
+                <i class="fas fa-sliders" aria-hidden="true"></i> Portfolio Local JSON
+            </button>
+        </div>
 
-        <section class="card">
-            <div class="section-head">
-                <h2>Profile and Hero</h2>
-            </div>
-            <div class="grid-2">
-                <label class="field">
-                    <span>Brand Name</span>
-                    <input type="text" id="brand-name" placeholder="BamietechDev">
-                </label>
-                <label class="field">
-                    <span>Full Name</span>
-                    <input type="text" id="full-name" placeholder="Ibrahim Sobur Bamidele">
-                </label>
-                <label class="field full">
-                    <span>Hero Tag</span>
-                    <input type="text" id="hero-tag-input" placeholder="Open to product + Web3 collaborations">
-                </label>
-                <label class="field full">
-                    <span>Role Line</span>
-                    <input type="text" id="role-line" placeholder="Software Engineer | Web Developer | ...">
-                </label>
-                <label class="field full">
-                    <span>Hero Description</span>
-                    <textarea id="hero-description-input" rows="3"></textarea>
-                </label>
-                <label class="field full">
-                    <span>About Paragraph 1</span>
-                    <textarea id="about-1" rows="3"></textarea>
-                </label>
-                <label class="field full">
-                    <span>About Paragraph 2</span>
-                    <textarea id="about-2" rows="3"></textarea>
-                </label>
-                <label class="field full">
-                    <span>About Paragraph 3</span>
-                    <textarea id="about-3" rows="3"></textarea>
-                </label>
-            </div>
+        <p id="admin-message" class="admin-message" aria-live="polite"></p>
 
-            <div class="stats-grid">
-                <div class="stats-col">
-                    <h3>Hero Stat 1</h3>
-                    <label class="field"><span>Value</span><input type="text" id="stat-1-value"></label>
-                    <label class="field"><span>Label</span><input type="text" id="stat-1-label"></label>
+        <!-- TAB 1: BLOG STUDIO -->
+        <section id="tab-blog-studio" class="studio-layout">
+            <aside class="card posts-sidebar">
+                <div class="sidebar-head">
+                    <h2>Articles</h2>
+                    <button type="button" id="new-post-btn" class="btn btn-primary btn-sm">
+                        <i class="fas fa-plus" aria-hidden="true"></i> New Post
+                    </button>
                 </div>
-                <div class="stats-col">
-                    <h3>Hero Stat 2</h3>
-                    <label class="field"><span>Value</span><input type="text" id="stat-2-value"></label>
-                    <label class="field"><span>Label</span><input type="text" id="stat-2-label"></label>
+                <div class="post-list" id="admin-post-list">
+                    <p class="subtitle">Loading posts...</p>
                 </div>
-                <div class="stats-col">
-                    <h3>Hero Stat 3</h3>
-                    <label class="field"><span>Value</span><input type="text" id="stat-3-value"></label>
-                    <label class="field"><span>Label</span><input type="text" id="stat-3-label"></label>
+            </aside>
+
+            <div class="card editor-panel">
+                <div class="editor-toolbar-top">
+                    <div>
+                        <h2 id="editor-heading">New Article</h2>
+                        <p class="subtitle" id="editor-reading-time">Estimated reading time: 1 min</p>
+                    </div>
+                    <div class="action-cluster">
+                        <button type="button" id="preview-post-btn" class="btn btn-secondary btn-sm">
+                            <i class="fas fa-eye" aria-hidden="true"></i> Preview
+                        </button>
+                        <a id="view-live-post-link" href="#" target="_blank" rel="noopener noreferrer" class="btn btn-secondary btn-sm is-hidden">
+                            <i class="fas fa-arrow-up-right-from-square" aria-hidden="true"></i> Open Live
+                        </a>
+                    </div>
+                </div>
+
+                <div class="grid-2">
+                    <label class="field full">
+                        <span>Article Title *</span>
+                        <input type="text" id="post-title" placeholder="e.g. How I Built Rorder for Nigerian Restaurants">
+                    </label>
+                    <label class="field">
+                        <span>URL Slug *</span>
+                        <input type="text" id="post-slug" placeholder="how-i-built-rorder">
+                    </label>
+                    <label class="field">
+                        <span>Category</span>
+                        <select id="post-category">
+                            <option value="Case Study">Case Study</option>
+                            <option value="Engineering">Engineering</option>
+                            <option value="AI & Tinkering">AI &amp; Tinkering</option>
+                            <option value="Web3">Web3</option>
+                        </select>
+                    </label>
+                    <label class="field full">
+                        <span>Excerpt / SEO Summary (140–160 chars recommended)</span>
+                        <textarea id="post-excerpt" rows="2" placeholder="A concise summary shown on the blog card and in Google search snippets."></textarea>
+                    </label>
+                    <label class="field">
+                        <span>Tags (comma-separated)</span>
+                        <input type="text" id="post-tags" placeholder="Rorder, SaaS, Nigeria, Node.js">
+                    </label>
+                    <label class="field">
+                        <span>Status</span>
+                        <select id="post-status">
+                            <option value="draft">Draft (Private)</option>
+                            <option value="published">Published (Live on /blog)</option>
+                        </select>
+                    </label>
+                    <label class="field">
+                        <span>Related Project Name (optional)</span>
+                        <input type="text" id="post-project-name" placeholder="e.g. Rorder">
+                    </label>
+                    <label class="field">
+                        <span>Related Project URL (optional)</span>
+                        <input type="url" id="post-project-url" placeholder="https://github.com/bits-agency/rorder">
+                    </label>
+
+                    <div class="field full">
+                        <span>Cover Photo (Cloudinary Upload or URL)</span>
+                        <div class="cover-upload-box">
+                            <div class="cover-upload-row">
+                                <input type="file" id="cover-file-input" accept="image/*" class="is-hidden">
+                                <button type="button" id="upload-cover-btn" class="btn btn-secondary btn-sm">
+                                    <i class="fas fa-cloud-arrow-up" aria-hidden="true"></i> Upload Cover to Cloudinary
+                                </button>
+                                <span class="subtitle" id="cover-upload-status"></span>
+                            </div>
+                            <input type="url" id="post-cover-image" placeholder="https://res.cloudinary.com/...">
+                            <input type="text" id="post-cover-alt" placeholder="Cover image description (for SEO alt text)">
+                            <img id="cover-preview-img" class="cover-preview is-hidden" alt="Cover preview">
+                        </div>
+                    </div>
+
+                    <div class="field full editor-wrap">
+                        <span>Article Body (Use the image icon in the toolbar to insert Cloudinary photos inline)</span>
+                        <div id="quill-editor"></div>
+                        <input type="file" id="inline-image-input" accept="image/*" class="is-hidden">
+                    </div>
+                </div>
+
+                <div class="editor-footer-actions">
+                    <button type="button" id="delete-post-btn" class="btn btn-danger btn-sm is-hidden">
+                        <i class="fas fa-trash" aria-hidden="true"></i> Delete Post
+                    </button>
+                    <div class="action-cluster">
+                        <button type="button" id="save-draft-btn" class="btn btn-secondary">
+                            <i class="fas fa-floppy-disk" aria-hidden="true"></i> Save Draft
+                        </button>
+                        <button type="button" id="publish-post-btn" class="btn btn-primary">
+                            <i class="fas fa-paper-plane" aria-hidden="true"></i> Publish Live
+                        </button>
+                    </div>
                 </div>
             </div>
         </section>
 
-        <section class="card">
-            <div class="section-head">
-                <h2>Contact and Links</h2>
+        <!-- TAB 2: PORTFOLIO LOCAL JSON BACKUP -->
+        <section id="tab-portfolio-json" class="is-hidden">
+            <div class="card">
+                <div class="section-head">
+                    <div>
+                        <h2>Portfolio JSON Backup &amp; Preview</h2>
+                        <p class="subtitle">Portfolio cards on the homepage are stored in <code>content-store.js</code>. Export or import JSON backups here.</p>
+                    </div>
+                    <div class="action-cluster">
+                        <button id="export-json" type="button" class="btn btn-secondary btn-sm"><i class="fas fa-file-export"></i> Export JSON</button>
+                        <label class="btn btn-secondary btn-sm" for="import-json"><i class="fas fa-file-import"></i> Import JSON</label>
+                        <input id="import-json" type="file" accept="application/json" class="is-hidden">
+                        <button id="reset-defaults" type="button" class="btn btn-danger btn-sm"><i class="fas fa-rotate-left"></i> Reset Local Cache</button>
+                    </div>
+                </div>
+                <textarea id="portfolio-json-preview" rows="16" readonly style="font-family: monospace; font-size: 0.84rem;"></textarea>
             </div>
-            <div class="grid-2">
-                <label class="field">
-                    <span>WhatsApp Label</span>
-                    <input type="text" id="contact-whatsapp-label-input">
-                </label>
-                <label class="field">
-                    <span>WhatsApp URL</span>
-                    <input type="url" id="contact-whatsapp-url-input" placeholder="https://wa.me/...">
-                </label>
-                <label class="field">
-                    <span>Email</span>
-                    <input type="email" id="contact-email-input">
-                </label>
-                <label class="field">
-                    <span>Resume URL</span>
-                    <input type="text" id="resume-url-input" placeholder="assets/Ibrahim_Sobur_Bamidele_Resume.pdf">
-                </label>
-                <label class="field">
-                    <span>Twitter Label</span>
-                    <input type="text" id="contact-twitter-label-input">
-                </label>
-                <label class="field">
-                    <span>Twitter URL</span>
-                    <input type="url" id="contact-twitter-url-input">
-                </label>
-                <label class="field">
-                    <span>Facebook Label</span>
-                    <input type="text" id="contact-facebook-label-input">
-                </label>
-                <label class="field">
-                    <span>Facebook URL</span>
-                    <input type="url" id="contact-facebook-url-input">
-                </label>
-                <label class="field">
-                    <span>GitHub Label</span>
-                    <input type="text" id="contact-github-label-input">
-                </label>
-                <label class="field">
-                    <span>GitHub URL</span>
-                    <input type="url" id="contact-github-url-input">
-                </label>
-                <label class="field full">
-                    <span>Availability (one line per item)</span>
-                    <textarea id="availability-input" rows="4"></textarea>
-                </label>
-            </div>
-        </section>
-
-        <section class="card">
-            <div class="section-head with-action">
-                <h2>Projects</h2>
-                <button id="add-project" type="button" class="btn btn-secondary"><i class="fas fa-plus"></i> Add Project</button>
-            </div>
-            <p class="section-hint">For `building` projects, fill GitHub URL in `Repo URL`. For `live` projects, fill `Live URL`.</p>
-            <div id="projects-editor" class="editor-list"></div>
-        </section>
-
-        <section class="card">
-            <div class="section-head with-action">
-                <h2>Achievements</h2>
-                <button id="add-achievement" type="button" class="btn btn-secondary"><i class="fas fa-plus"></i> Add Achievement</button>
-            </div>
-            <div id="achievements-editor" class="editor-list"></div>
-        </section>
-
-        <section class="card">
-            <div class="section-head with-action">
-                <h2>Professional Experience</h2>
-                <button id="add-experience" type="button" class="btn btn-secondary"><i class="fas fa-plus"></i> Add Experience</button>
-            </div>
-            <p class="section-hint">Enter bullets separated by newlines.</p>
-            <div id="experience-editor" class="editor-list"></div>
-        </section>
-
-        <section class="card">
-            <div class="section-head with-action">
-                <h2>Education</h2>
-                <button id="add-education" type="button" class="btn btn-secondary"><i class="fas fa-plus"></i> Add Education</button>
-            </div>
-            <p class="section-hint">Use Font Awesome classes for icon, e.g. `fas fa-graduation-cap`.</p>
-            <div id="education-editor" class="editor-list"></div>
-        </section>
-
-        <section class="card footer-actions">
-            <div class="action-row">
-                <button id="reset-defaults" type="button" class="btn btn-danger"><i class="fas fa-rotate-left"></i> Reset to Default</button>
-                <button id="export-json" type="button" class="btn btn-secondary"><i class="fas fa-download"></i> Export JSON</button>
-                <label class="btn btn-secondary file-btn" for="import-json"><i class="fas fa-upload"></i> Import JSON</label>
-                <input id="import-json" type="file" accept="application/json" hidden>
-            </div>
-            <p id="admin-message" class="admin-message" aria-live="polite"></p>
         </section>
     </main>
 
-    <script src="content-store.js"></script>
-    <script src="admin.js"></script>
+    <!-- PREVIEW MODAL -->
+    <div id="preview-modal" class="modal-backdrop is-hidden" role="dialog" aria-modal="true" aria-labelledby="preview-modal-title">
+        <div class="modal-card">
+            <div class="modal-head">
+                <h2 id="preview-modal-title">Article Preview</h2>
+                <button type="button" id="close-preview-btn" class="btn btn-secondary btn-sm">Close</button>
+            </div>
+            <img id="preview-cover" class="cover-preview is-hidden" style="margin-bottom: 1rem;" alt="">
+            <h1 id="preview-title" style="font-size: 1.8rem; margin-bottom: 0.5rem;"></h1>
+            <p id="preview-excerpt" class="subtitle" style="margin-bottom: 1.25rem;"></p>
+            <div id="preview-body" class="preview-prose"></div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/quill@2.0.3/dist/quill.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/dompurify@3.2.4/dist/purify.min.js"></script>
+    <script src="/content-store.js?v=3.3"></script>
+    <script src="/blog-config.js?v=1.0"></script>
+    <script type="module" src="/admin.js?v=2.0"></script>
 </body>
 </html>

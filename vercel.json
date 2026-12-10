@@ -1,6 +1,16 @@
 {
   "cleanUrls": true,
   "trailingSlash": false,
-  "buildCommand": "rm -rf dist && mkdir -p dist && cp -R index.html about.html 404.html favicon.ico robots.txt sitemap.xml llms.txt style.css script.js content-store.js assets img locations dist/",
-  "outputDirectory": "dist"
+  "buildCommand": "rm -rf dist && mkdir -p dist && cp -R index.html about.html blog.html admin.html 404.html favicon.ico robots.txt llms.txt style.css script.js content-store.js blog-config.js blog.js admin.css admin.js assets img locations dist/",
+  "outputDirectory": "dist",
+  "rewrites": [
+    {
+      "source": "/sitemap.xml",
+      "destination": "/api/sitemap"
+    },
+    {
+      "source": "/blog/:slug",
+      "destination": "/api/post?slug=:slug"
+    }
+  ]
 }

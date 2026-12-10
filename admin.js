@@ -1,644 +1,582 @@
-const ADMIN_CREDENTIALS = {
-    username: 'admin',
-    password: 'admin123'
-};
+import { createClient } from 'https://esm.sh/@supabase/supabase-js@2';
 
-const ADMIN_SESSION_KEY = 'bamietech_admin_session_v1';
+const cfg = window.PortfolioBlogConfig || {};
+const supabase = createClient(cfg.supabaseUrl, cfg.supabasePublishableKey);
 
-document.addEventListener('DOMContentLoaded', () => {
-    const store = window.PortfolioContentStore;
+let currentSession = null;
+let posts = [];
+let editingPostId = null;
+let slugEditedManually = false;
+let quill = null;
 
-    if (!store) {
-        console.error('PortfolioContentStore is missing.');
-        return;
-    }
+const refs = {};
 
-    let state = store.getContent();
+document.addEventListener('DOMContentLoaded', async () => {
+    bindRefs();
+    initTabs();
+    initQuill();
+    initCoverBindings();
+    initPortfolioJsonTab();
+    bindActions();
 
-    const refs = {
-        loginShell: document.getElementById('admin-login-shell'),
-        appShell: document.getElementById('admin-app'),
-        loginForm: document.getElementById('admin-login-form'),
-        loginUsername: document.getElementById('login-username'),
-        loginPassword: document.getElementById('login-password'),
-        loginMessage: document.getElementById('login-message'),
-        logoutButton: document.getElementById('logout-admin'),
-
-        message: document.getElementById('admin-message'),
-        projectsEditor: document.getElementById('projects-editor'),
-        achievementsEditor: document.getElementById('achievements-editor'),
-        experienceEditor: document.getElementById('experience-editor'),
-        educationEditor: document.getElementById('education-editor'),
-        saveAll: document.getElementById('save-all'),
-        addProject: document.getElementById('add-project'),
-        addAchievement: document.getElementById('add-achievement'),
-        addExperience: document.getElementById('add-experience'),
-        addEducation: document.getElementById('add-education'),
-        resetDefaults: document.getElementById('reset-defaults'),
-        exportJson: document.getElementById('export-json'),
-        importJson: document.getElementById('import-json')
-    };
-
-    refs.loginForm?.addEventListener('submit', (event) => {
-        event.preventDefault();
-
-        const username = refs.loginUsername?.value.trim() || '';
-        const password = refs.loginPassword?.value || '';
-
-        const isValid = username === ADMIN_CREDENTIALS.username && password === ADMIN_CREDENTIALS.password;
-
-        if (!isValid) {
-            setLoginMessage(refs, 'Invalid credentials. Use your admin username and password.', 'error');
-            return;
-        }
-
-        sessionStorage.setItem(ADMIN_SESSION_KEY, '1');
-        if (refs.loginPassword) {
-            refs.loginPassword.value = '';
-        }
-        setLoginMessage(refs, '', '');
-        openAdmin(refs);
-        hydrateForm();
-        setAdminMessage(refs, 'Logged in. You can now edit and save your portfolio.', 'success');
-    });
-
-    refs.logoutButton?.addEventListener('click', () => {
-        sessionStorage.removeItem(ADMIN_SESSION_KEY);
-        setAdminMessage(refs, '', '');
-        openLogin(refs);
-        setLoginMessage(refs, 'Logged out.', 'success');
-    });
-
-    refs.addProject?.addEventListener('click', () => {
-        state.projects.unshift(createBlankProject(store));
-        renderProjectsEditor();
-    });
-
-    refs.addAchievement?.addEventListener('click', () => {
-        state.achievements.push(createBlankAchievement(store));
-        renderAchievementsEditor();
-    });
-
-    refs.addExperience?.addEventListener('click', () => {
-        state.experience.push(createBlankExperience(store));
-        renderExperienceEditor();
-    });
-
-    refs.addEducation?.addEventListener('click', () => {
-        state.education.push(createBlankEducation(store));
-        renderEducationEditor();
-    });
-
-    refs.projectsEditor?.addEventListener('click', (event) => {
-        const removeBtn = event.target.closest('[data-remove-project]');
-        if (!removeBtn) {
-            return;
-        }
-
-        const id = removeBtn.getAttribute('data-remove-project');
-        state.projects = state.projects.filter((project) => project.id !== id);
-        renderProjectsEditor();
-    });
-
-    refs.achievementsEditor?.addEventListener('click', (event) => {
-        const removeBtn = event.target.closest('[data-remove-achievement]');
-        if (!removeBtn) {
-            return;
-        }
-
-        const id = removeBtn.getAttribute('data-remove-achievement');
-        state.achievements = state.achievements.filter((item) => item.id !== id);
-        renderAchievementsEditor();
-    });
-
-    refs.experienceEditor?.addEventListener('click', (event) => {
-        const removeBtn = event.target.closest('[data-remove-experience]');
-        if (!removeBtn) {
-            return;
-        }
-
-        const id = removeBtn.getAttribute('data-remove-experience');
-        state.experience = state.experience.filter((item) => item.id !== id);
-        renderExperienceEditor();
-    });
-
-    refs.educationEditor?.addEventListener('click', (event) => {
-        const removeBtn = event.target.closest('[data-remove-education]');
-        if (!removeBtn) {
-            return;
-        }
-
-        const id = removeBtn.getAttribute('data-remove-education');
-        state.education = state.education.filter((item) => item.id !== id);
-        renderEducationEditor();
-    });
-
-    refs.saveAll?.addEventListener('click', () => {
-        try {
-            const draft = collectStateFromForm(store);
-            state = store.saveContent(draft);
-            hydrateForm();
-            setAdminMessage(refs, 'Saved successfully. Open your main site page to confirm the updates.', 'success');
-        } catch (error) {
-            console.error(error);
-            setAdminMessage(refs, 'Failed to save. Please check your fields and try again.', 'error');
-        }
-    });
-
-    refs.resetDefaults?.addEventListener('click', () => {
-        const confirmed = window.confirm('Reset all edits and restore default portfolio content?');
-        if (!confirmed) {
-            return;
-        }
-
-        state = store.resetContent();
-        hydrateForm();
-        setAdminMessage(refs, 'Defaults restored.', 'success');
-    });
-
-    refs.exportJson?.addEventListener('click', () => {
-        try {
-            const draft = collectStateFromForm(store);
-            const blob = new Blob([JSON.stringify(draft, null, 2)], { type: 'application/json' });
-            const url = URL.createObjectURL(blob);
-
-            const anchor = document.createElement('a');
-            anchor.href = url;
-            anchor.download = 'portfolio-content-backup.json';
-            anchor.click();
-
-            URL.revokeObjectURL(url);
-            setAdminMessage(refs, 'JSON backup exported.', 'success');
-        } catch (error) {
-            console.error(error);
-            setAdminMessage(refs, 'Export failed.', 'error');
-        }
-    });
-
-    refs.importJson?.addEventListener('change', async (event) => {
-        const file = event.target.files?.[0];
-        if (!file) {
-            return;
-        }
-
-        try {
-            const text = await file.text();
-            const parsed = JSON.parse(text);
-            state = store.saveContent(parsed);
-            hydrateForm();
-            setAdminMessage(refs, 'JSON imported and saved.', 'success');
-        } catch (error) {
-            console.error(error);
-            setAdminMessage(refs, 'Import failed. Ensure the file is valid JSON.', 'error');
-        } finally {
-            event.target.value = '';
-        }
-    });
-
-    function hydrateForm() {
-        populateTopFields(state);
-        renderProjectsEditor();
-        renderAchievementsEditor();
-        renderExperienceEditor();
-        renderEducationEditor();
-    }
-
-    function renderProjectsEditor() {
-        if (!refs.projectsEditor) {
-            return;
-        }
-
-        refs.projectsEditor.textContent = '';
-
-        if (!state.projects.length) {
-            refs.projectsEditor.append(createEmptyEditorState('No projects added yet.'));
-            return;
-        }
-
-        state.projects.forEach((project, index) => {
-            const card = document.createElement('article');
-            card.className = 'editor-card project-editor';
-            card.dataset.id = project.id;
-
-            card.innerHTML = `
-                <div class="editor-card-head">
-                    <h3>Project ${index + 1}</h3>
-                    <button type="button" class="remove-btn" data-remove-project="${escapeHtml(project.id)}">Remove</button>
-                </div>
-                <div class="editor-grid">
-                    <label class="field">
-                        <span>Name</span>
-                        <input type="text" data-key="name" value="${escapeHtml(project.name)}">
-                    </label>
-                    <label class="field">
-                        <span>Track</span>
-                        <input type="text" data-key="track" value="${escapeHtml(project.track)}">
-                    </label>
-                    <label class="field">
-                        <span>Status</span>
-                        <select data-key="status">
-                            ${renderStatusOptions(project.status)}
-                        </select>
-                    </label>
-                    <label class="field">
-                        <span>Image URL</span>
-                        <input type="text" data-key="imageUrl" value="${escapeHtml(project.imageUrl)}" placeholder="img/projects/example.jpg">
-                    </label>
-                    <label class="field">
-                        <span>Live URL (for live projects)</span>
-                        <input type="url" data-key="liveUrl" value="${escapeHtml(project.liveUrl)}" placeholder="https://...">
-                    </label>
-                    <label class="field">
-                        <span>Repo URL (for building projects)</span>
-                        <input type="url" data-key="repoUrl" value="${escapeHtml(project.repoUrl)}" placeholder="https://github.com/...">
-                    </label>
-                    <label class="field full">
-                        <span>Description</span>
-                        <textarea rows="3" data-key="description">${escapeHtml(project.description)}</textarea>
-                    </label>
-                    <label class="field full">
-                        <span>Tags (comma separated)</span>
-                        <input type="text" data-key="tags" value="${escapeHtml((project.tags || []).join(', '))}">
-                    </label>
-                </div>
-            `;
-
-            refs.projectsEditor.append(card);
-        });
-    }
-
-    function renderAchievementsEditor() {
-        if (!refs.achievementsEditor) {
-            return;
-        }
-
-        refs.achievementsEditor.textContent = '';
-
-        if (!state.achievements.length) {
-            refs.achievementsEditor.append(createEmptyEditorState('No achievements added yet.'));
-            return;
-        }
-
-        state.achievements.forEach((item, index) => {
-            const card = document.createElement('article');
-            card.className = 'editor-card achievement-editor';
-            card.dataset.id = item.id;
-
-            card.innerHTML = `
-                <div class="editor-card-head">
-                    <h3>Achievement ${index + 1}</h3>
-                    <button type="button" class="remove-btn" data-remove-achievement="${escapeHtml(item.id)}">Remove</button>
-                </div>
-                <div class="editor-grid">
-                    <label class="field full">
-                        <span>Title</span>
-                        <input type="text" data-key="title" value="${escapeHtml(item.title)}">
-                    </label>
-                    <label class="field full">
-                        <span>Description</span>
-                        <textarea rows="3" data-key="description">${escapeHtml(item.description)}</textarea>
-                    </label>
-                </div>
-            `;
-
-            refs.achievementsEditor.append(card);
-        });
-    }
-
-    function renderExperienceEditor() {
-        if (!refs.experienceEditor) {
-            return;
-        }
-
-        refs.experienceEditor.textContent = '';
-
-        if (!state.experience || !state.experience.length) {
-            refs.experienceEditor.append(createEmptyEditorState('No experience added yet.'));
-            return;
-        }
-
-        state.experience.forEach((item, index) => {
-            const card = document.createElement('article');
-            card.className = 'editor-card experience-editor';
-            card.dataset.id = item.id;
-
-            card.innerHTML = `
-                <div class="editor-card-head">
-                    <h3>Experience ${index + 1}</h3>
-                    <button type="button" class="remove-btn" data-remove-experience="${escapeHtml(item.id)}">Remove</button>
-                </div>
-                <div class="editor-grid">
-                    <label class="field">
-                        <span>Role</span>
-                        <input type="text" data-key="role" value="${escapeHtml(item.role)}">
-                    </label>
-                    <label class="field">
-                        <span>Company</span>
-                        <input type="text" data-key="company" value="${escapeHtml(item.company)}">
-                    </label>
-                    <label class="field">
-                        <span>Duration</span>
-                        <input type="text" data-key="duration" value="${escapeHtml(item.duration)}">
-                    </label>
-                    <label class="field full">
-                        <span>Bullets (one per line)</span>
-                        <textarea rows="4" data-key="bullets">${escapeHtml((item.bullets || []).join('\n'))}</textarea>
-                    </label>
-                </div>
-            `;
-
-            refs.experienceEditor.append(card);
-        });
-    }
-
-    function renderEducationEditor() {
-        if (!refs.educationEditor) {
-            return;
-        }
-
-        refs.educationEditor.textContent = '';
-
-        if (!state.education.length) {
-            refs.educationEditor.append(createEmptyEditorState('No education item added yet.'));
-            return;
-        }
-
-        state.education.forEach((item, index) => {
-            const card = document.createElement('article');
-            card.className = 'editor-card education-editor';
-            card.dataset.id = item.id;
-
-            card.innerHTML = `
-                <div class="editor-card-head">
-                    <h3>Education ${index + 1}</h3>
-                    <button type="button" class="remove-btn" data-remove-education="${escapeHtml(item.id)}">Remove</button>
-                </div>
-                <div class="editor-grid">
-                    <label class="field">
-                        <span>Icon Class</span>
-                        <input type="text" data-key="icon" value="${escapeHtml(item.icon)}" placeholder="fas fa-graduation-cap">
-                    </label>
-                    <label class="field">
-                        <span>Title</span>
-                        <input type="text" data-key="title" value="${escapeHtml(item.title)}">
-                    </label>
-                    <label class="field">
-                        <span>Institution</span>
-                        <input type="text" data-key="institution" value="${escapeHtml(item.institution)}">
-                    </label>
-                    <label class="field">
-                        <span>Duration</span>
-                        <input type="text" data-key="duration" value="${escapeHtml(item.duration)}">
-                    </label>
-                </div>
-            `;
-
-            refs.educationEditor.append(card);
-        });
-    }
-
-    if (sessionStorage.getItem(ADMIN_SESSION_KEY) === '1') {
-        openAdmin(refs);
-        hydrateForm();
+    const { data } = await supabase.auth.getSession();
+    if (data?.session) {
+        await handleAuthenticatedSession(data.session);
     } else {
-        openLogin(refs);
+        showLogin();
     }
+
+    supabase.auth.onAuthStateChange(async (_event, session) => {
+        if (!session) {
+            currentSession = null;
+            showLogin();
+        }
+    });
 });
 
-function openAdmin(refs) {
-    refs.loginShell?.classList.add('is-hidden');
-    refs.appShell?.classList.remove('is-hidden');
+function bindRefs() {
+    const ids = [
+        'admin-login-shell', 'admin-app', 'admin-login-form', 'login-email', 'login-password',
+        'login-submit', 'login-message', 'logout-admin', 'admin-user-label', 'admin-message',
+        'admin-post-list', 'new-post-btn', 'editor-heading', 'editor-reading-time',
+        'preview-post-btn', 'view-live-post-link', 'post-title', 'post-slug', 'post-category',
+        'post-excerpt', 'post-tags', 'post-status', 'post-project-name', 'post-project-url',
+        'cover-file-input', 'upload-cover-btn', 'cover-upload-status', 'post-cover-image',
+        'post-cover-alt', 'cover-preview-img', 'inline-image-input', 'delete-post-btn',
+        'save-draft-btn', 'publish-post-btn', 'preview-modal', 'close-preview-btn',
+        'preview-cover', 'preview-title', 'preview-excerpt', 'preview-body',
+        'portfolio-json-preview', 'export-json', 'import-json', 'reset-defaults'
+    ];
+    ids.forEach((id) => {
+        refs[id] = document.getElementById(id);
+    });
 }
 
-function openLogin(refs) {
-    refs.appShell?.classList.add('is-hidden');
-    refs.loginShell?.classList.remove('is-hidden');
+function showLogin() {
+    refs['admin-login-shell']?.classList.remove('is-hidden');
+    refs['admin-app']?.classList.add('is-hidden');
 }
 
-function setLoginMessage(refs, text, tone) {
-    if (!refs.loginMessage) {
+function showApp() {
+    refs['admin-login-shell']?.classList.add('is-hidden');
+    refs['admin-app']?.classList.remove('is-hidden');
+}
+
+function setMsg(node, text, kind = '') {
+    if (!node) return;
+    node.textContent = text;
+    node.className = `admin-message ${kind}`.trim();
+}
+
+async function verifyIsBlogAdmin(session) {
+    const email = session?.user?.email?.toLowerCase();
+    if (!email) return false;
+    const { data, error } = await supabase
+        .from('blog_admins')
+        .select('email')
+        .eq('email', email)
+        .maybeSingle();
+    if (error) {
+        console.error('Admin check error:', error);
+        return false;
+    }
+    return Boolean(data?.email);
+}
+
+async function handleAuthenticatedSession(session) {
+    const isAdmin = await verifyIsBlogAdmin(session);
+    if (!isAdmin) {
+        await supabase.auth.signOut();
+        showLogin();
+        setMsg(
+            refs['login-message'],
+            'Access denied: this email is not listed in public.blog_admins (or run supabase/blog_schema.sql first).',
+            'error'
+        );
         return;
     }
 
-    refs.loginMessage.textContent = text;
-    refs.loginMessage.className = `admin-message${tone ? ` ${tone}` : ''}`;
+    currentSession = session;
+    if (refs['admin-user-label']) {
+        refs['admin-user-label'].textContent = `Signed in as ${session.user.email}`;
+    }
+    setMsg(refs['login-message'], '', '');
+    showApp();
+    await loadPosts();
 }
 
-function setAdminMessage(refs, text, tone) {
-    if (!refs.message) {
+function initTabs() {
+    document.querySelectorAll('.tab-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+            const target = btn.dataset.tab;
+            document.querySelectorAll('.tab-btn').forEach((b) => b.classList.toggle('active', b === btn));
+            document.getElementById('tab-blog-studio')?.classList.toggle('is-hidden', target !== 'blog-studio');
+            document.getElementById('tab-portfolio-json')?.classList.toggle('is-hidden', target !== 'portfolio-json');
+        });
+    });
+}
+
+function initQuill() {
+    if (!window.Quill) return;
+    quill = new window.Quill('#quill-editor', {
+        theme: 'snow',
+        placeholder: 'Write your article here... Use headings, code blocks, quotes, and upload screenshots inline.',
+        modules: {
+            toolbar: {
+                container: [
+                    [{ header: [2, 3, false] }],
+                    ['bold', 'italic', 'underline', 'strike'],
+                    ['blockquote', 'code-block'],
+                    [{ list: 'ordered' }, { list: 'bullet' }],
+                    ['link', 'image'],
+                    ['clean']
+                ],
+                handlers: {
+                    image: () => {
+                        refs['inline-image-input']?.click();
+                    }
+                }
+            }
+        }
+    });
+
+    quill.on('text-change', () => {
+        updateReadingTime();
+    });
+}
+
+function initCoverBindings() {
+    refs['upload-cover-btn']?.addEventListener('click', () => {
+        refs['cover-file-input']?.click();
+    });
+
+    refs['cover-file-input']?.addEventListener('change', async (e) => {
+        const file = e.target.files?.[0];
+        e.target.value = '';
+        if (!file) return;
+        await uploadCoverFile(file);
+    });
+
+    refs['post-cover-image']?.addEventListener('input', () => {
+        updateCoverPreview();
+    });
+
+    refs['inline-image-input']?.addEventListener('change', async (e) => {
+        const file = e.target.files?.[0];
+        e.target.value = '';
+        if (!file) return;
+        await uploadInlineImage(file);
+    });
+}
+
+function updateCoverPreview() {
+    const url = refs['post-cover-image']?.value.trim() || '';
+    const img = refs['cover-preview-img'];
+    if (!img) return;
+    if (url) {
+        img.src = url;
+        img.classList.remove('is-hidden');
+    } else {
+        img.removeAttribute('src');
+        img.classList.add('is-hidden');
+    }
+}
+
+async function uploadToCloudinary(file) {
+    if (!currentSession?.access_token) {
+        throw new Error('You must be signed in to upload images.');
+    }
+
+    const signResp = await fetch('/api/cloudinary-sign', {
+        method: 'POST',
+        headers: {
+            Authorization: `Bearer ${currentSession.access_token}`
+        }
+    });
+
+    const signData = await signResp.json();
+    if (!signResp.ok) {
+        throw new Error(signData.error || 'Could not sign Cloudinary upload.');
+    }
+
+    const form = new FormData();
+    form.append('file', file);
+    form.append('api_key', signData.apiKey);
+    form.append('timestamp', String(signData.timestamp));
+    form.append('folder', signData.folder);
+    form.append('signature', signData.signature);
+
+    const upResp = await fetch(`https://api.cloudinary.com/v1_1/${signData.cloudName}/image/upload`, {
+        method: 'POST',
+        body: form
+    });
+    const upData = await upResp.json();
+    if (!upResp.ok || !upData.secure_url) {
+        throw new Error(upData.error?.message || 'Cloudinary upload failed.');
+    }
+
+    return upData.secure_url;
+}
+
+async function uploadCoverFile(file) {
+    const status = refs['cover-upload-status'];
+    try {
+        if (status) status.textContent = 'Uploading cover to Cloudinary...';
+        const url = await uploadToCloudinary(file);
+        if (refs['post-cover-image']) refs['post-cover-image'].value = url;
+        updateCoverPreview();
+        if (status) status.textContent = 'Cover uploaded!';
+    } catch (err) {
+        if (status) status.textContent = '';
+        setMsg(refs['admin-message'], err.message || 'Cover upload failed.', 'error');
+    }
+}
+
+async function uploadInlineImage(file) {
+    try {
+        setMsg(refs['admin-message'], 'Uploading inline image to Cloudinary...', '');
+        const url = await uploadToCloudinary(file);
+        const range = quill.getSelection(true) || { index: quill.getLength() };
+        quill.insertEmbed(range.index, 'image', url, 'user');
+        quill.setSelection(range.index + 1);
+        setMsg(refs['admin-message'], 'Inline image inserted.', 'success');
+    } catch (err) {
+        setMsg(refs['admin-message'], err.message || 'Inline image upload failed.', 'error');
+    }
+}
+
+function slugify(value) {
+    return String(value || '')
+        .toLowerCase()
+        .trim()
+        .replace(/[^a-z0-9\s-]/g, '')
+        .replace(/\s+/g, '-')
+        .replace(/-+/g, '-')
+        .replace(/^-|-$/g, '');
+}
+
+function computeReadingMinutes() {
+    const text = quill ? quill.getText().trim() : '';
+    const words = text ? text.split(/\s+/).length : 0;
+    return Math.max(1, Math.round(words / 200));
+}
+
+function updateReadingTime() {
+    const mins = computeReadingMinutes();
+    if (refs['editor-reading-time']) {
+        refs['editor-reading-time'].textContent = `Estimated reading time: ${mins} min`;
+    }
+}
+
+function bindActions() {
+    refs['admin-login-form']?.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const email = refs['login-email']?.value.trim() || '';
+        const password = refs['login-password']?.value || '';
+        if (!email || !password) return;
+
+        refs['login-submit'].disabled = true;
+        setMsg(refs['login-message'], 'Signing in...', '');
+
+        const { data, error } = await supabase.auth.signInWithPassword({ email, password });
+        refs['login-submit'].disabled = false;
+
+        if (error || !data?.session) {
+            setMsg(refs['login-message'], error?.message || 'Sign-in failed.', 'error');
+            return;
+        }
+
+        if (refs['login-password']) refs['login-password'].value = '';
+        await handleAuthenticatedSession(data.session);
+    });
+
+    refs['logout-admin']?.addEventListener('click', async () => {
+        await supabase.auth.signOut();
+        currentSession = null;
+        showLogin();
+        setMsg(refs['login-message'], 'Signed out.', 'success');
+    });
+
+    refs['post-title']?.addEventListener('input', () => {
+        if (!editingPostId && !slugEditedManually && refs['post-slug']) {
+            refs['post-slug'].value = slugify(refs['post-title'].value);
+        }
+    });
+
+    refs['post-slug']?.addEventListener('input', () => {
+        slugEditedManually = true;
+    });
+
+    refs['new-post-btn']?.addEventListener('click', () => {
+        resetEditor();
+    });
+
+    refs['save-draft-btn']?.addEventListener('click', () => savePost('draft'));
+    refs['publish-post-btn']?.addEventListener('click', () => savePost('published'));
+    refs['delete-post-btn']?.addEventListener('click', deleteCurrentPost);
+
+    refs['preview-post-btn']?.addEventListener('click', openPreview);
+    refs['close-preview-btn']?.addEventListener('click', () => {
+        refs['preview-modal']?.classList.add('is-hidden');
+    });
+    refs['preview-modal']?.addEventListener('click', (e) => {
+        if (e.target === refs['preview-modal']) {
+            refs['preview-modal'].classList.add('is-hidden');
+        }
+    });
+}
+
+async function loadPosts() {
+    const list = refs['admin-post-list'];
+    if (!list) return;
+    list.innerHTML = '<p class="subtitle">Loading articles...</p>';
+
+    const { data, error } = await supabase
+        .from('blog_posts')
+        .select('*')
+        .order('updated_at', { ascending: false });
+
+    if (error) {
+        list.innerHTML = `<p class="admin-message error">Error loading posts: ${error.message}</p>`;
         return;
     }
 
-    refs.message.textContent = text;
-    refs.message.className = `admin-message${tone ? ` ${tone}` : ''}`;
+    posts = Array.isArray(data) ? data : [];
+    renderPostList();
 }
 
-function populateTopFields(state) {
-    setInputValue('brand-name', state.profile.brandName);
-    setInputValue('full-name', state.profile.fullName);
-    setInputValue('hero-tag-input', state.profile.heroTag);
-    setInputValue('role-line', state.profile.roleLine);
-    setInputValue('hero-description-input', state.profile.heroDescription);
+function renderPostList() {
+    const list = refs['admin-post-list'];
+    if (!list) return;
+    list.textContent = '';
 
-    const aboutParagraphs = state.profile.aboutParagraphs || [];
-    setInputValue('about-1', aboutParagraphs[0] || '');
-    setInputValue('about-2', aboutParagraphs[1] || '');
-    setInputValue('about-3', aboutParagraphs[2] || '');
+    if (!posts.length) {
+        const p = document.createElement('p');
+        p.className = 'subtitle';
+        p.textContent = 'No articles yet. Write your first project post!';
+        list.append(p);
+        return;
+    }
 
-    const stats = state.profile.stats || [];
-    setInputValue('stat-1-value', stats[0]?.value || '');
-    setInputValue('stat-1-label', stats[0]?.label || '');
-    setInputValue('stat-2-value', stats[1]?.value || '');
-    setInputValue('stat-2-label', stats[1]?.label || '');
-    setInputValue('stat-3-value', stats[2]?.value || '');
-    setInputValue('stat-3-label', stats[2]?.label || '');
+    posts.forEach((post) => {
+        const item = document.createElement('div');
+        item.className = `post-list-item${post.id === editingPostId ? ' active' : ''}`;
 
-    setInputValue('contact-whatsapp-label-input', state.contact.whatsapp.label);
-    setInputValue('contact-whatsapp-url-input', state.contact.whatsapp.url);
-    setInputValue('contact-email-input', state.contact.email);
-    setInputValue('contact-twitter-label-input', state.contact.twitter.label);
-    setInputValue('contact-twitter-url-input', state.contact.twitter.url);
-    setInputValue('contact-facebook-label-input', state.contact.facebook.label);
-    setInputValue('contact-facebook-url-input', state.contact.facebook.url);
-    setInputValue('contact-github-label-input', state.contact.github.label);
-    setInputValue('contact-github-url-input', state.contact.github.url);
-    setInputValue('resume-url-input', state.contact.resumeUrl);
-    setInputValue('availability-input', (state.availability || []).join('\n'));
+        const top = document.createElement('div');
+        top.className = 'post-list-top';
+
+        const badge = document.createElement('span');
+        badge.className = `badge ${post.status === 'published' ? 'badge-published' : 'badge-draft'}`;
+        badge.textContent = post.status || 'draft';
+
+        const cat = document.createElement('span');
+        cat.className = 'post-list-meta';
+        cat.textContent = post.category || 'Article';
+
+        top.append(badge, cat);
+
+        const title = document.createElement('h4');
+        title.textContent = post.title || 'Untitled';
+
+        const slug = document.createElement('span');
+        slug.className = 'post-list-meta';
+        slug.textContent = `/blog/${post.slug}`;
+
+        item.append(top, title, slug);
+        item.addEventListener('click', () => loadIntoEditor(post));
+        list.append(item);
+    });
 }
 
-function collectStateFromForm(store) {
-    const draft = store.deepClone(store.getContent());
+function resetEditor() {
+    editingPostId = null;
+    slugEditedManually = false;
+    refs['editor-heading'].textContent = 'New Article';
+    refs['post-title'].value = '';
+    refs['post-slug'].value = '';
+    refs['post-category'].value = 'Case Study';
+    refs['post-excerpt'].value = '';
+    refs['post-tags'].value = '';
+    refs['post-status'].value = 'draft';
+    refs['post-project-name'].value = '';
+    refs['post-project-url'].value = '';
+    refs['post-cover-image'].value = '';
+    refs['post-cover-alt'].value = '';
+    if (refs['cover-upload-status']) refs['cover-upload-status'].textContent = '';
+    updateCoverPreview();
+    if (quill) quill.setContents([]);
+    updateReadingTime();
+    refs['delete-post-btn']?.classList.add('is-hidden');
+    refs['view-live-post-link']?.classList.add('is-hidden');
+    renderPostList();
+}
 
-    draft.profile.brandName = getInputValue('brand-name');
-    draft.profile.fullName = getInputValue('full-name');
-    draft.profile.heroTag = getInputValue('hero-tag-input');
-    draft.profile.roleLine = getInputValue('role-line');
-    draft.profile.heroDescription = getInputValue('hero-description-input');
+function loadIntoEditor(post) {
+    editingPostId = post.id;
+    slugEditedManually = true;
+    refs['editor-heading'].textContent = `Editing: ${post.title || 'Article'}`;
+    refs['post-title'].value = post.title || '';
+    refs['post-slug'].value = post.slug || '';
+    refs['post-category'].value = post.category || 'Case Study';
+    refs['post-excerpt'].value = post.excerpt || '';
+    refs['post-tags'].value = Array.isArray(post.tags) ? post.tags.join(', ') : '';
+    refs['post-status'].value = post.status || 'draft';
+    refs['post-project-name'].value = post.project_name || '';
+    refs['post-project-url'].value = post.project_url || '';
+    refs['post-cover-image'].value = post.cover_image || '';
+    refs['post-cover-alt'].value = post.cover_alt || '';
+    if (refs['cover-upload-status']) refs['cover-upload-status'].textContent = '';
+    updateCoverPreview();
+    if (quill) {
+        quill.clipboard.dangerouslyPasteHTML(post.content_html || '');
+    }
+    updateReadingTime();
+    refs['delete-post-btn']?.classList.remove('is-hidden');
 
-    draft.profile.aboutParagraphs = [
-        getInputValue('about-1'),
-        getInputValue('about-2'),
-        getInputValue('about-3')
-    ].filter(Boolean);
+    if (post.status === 'published' && post.slug) {
+        refs['view-live-post-link'].href = `/blog/${encodeURIComponent(post.slug)}`;
+        refs['view-live-post-link'].classList.remove('is-hidden');
+    } else {
+        refs['view-live-post-link'].classList.add('is-hidden');
+    }
+    renderPostList();
+}
 
-    draft.profile.stats = [
-        { value: getInputValue('stat-1-value'), label: getInputValue('stat-1-label') },
-        { value: getInputValue('stat-2-value'), label: getInputValue('stat-2-label') },
-        { value: getInputValue('stat-3-value'), label: getInputValue('stat-3-label') }
-    ].filter((item) => item.value || item.label);
+async function savePost(targetStatus) {
+    const title = refs['post-title']?.value.trim() || '';
+    const slug = slugify(refs['post-slug']?.value || title);
+    if (!title || !slug) {
+        setMsg(refs['admin-message'], 'Title and URL slug are required.', 'error');
+        return;
+    }
 
-    draft.contact = {
-        whatsapp: {
-            label: getInputValue('contact-whatsapp-label-input'),
-            url: getInputValue('contact-whatsapp-url-input')
-        },
-        email: getInputValue('contact-email-input'),
-        twitter: {
-            label: getInputValue('contact-twitter-label-input'),
-            url: getInputValue('contact-twitter-url-input')
-        },
-        facebook: {
-            label: getInputValue('contact-facebook-label-input'),
-            url: getInputValue('contact-facebook-url-input')
-        },
-        github: {
-            label: getInputValue('contact-github-label-input'),
-            url: getInputValue('contact-github-url-input')
-        },
-        resumeUrl: getInputValue('resume-url-input')
-    };
-
-    draft.availability = getInputValue('availability-input')
-        .split('\n')
-        .map((item) => item.trim())
+    const contentHtml = quill ? quill.getSemanticHTML() : '';
+    const tags = (refs['post-tags']?.value || '')
+        .split(',')
+        .map((s) => s.trim())
         .filter(Boolean);
 
-    draft.projects = Array.from(document.querySelectorAll('.project-editor')).map((card) => {
-        const id = card.dataset.id || store.buildId('project');
-        const status = store.normalizeProjectStatus(getFieldValue(card, 'status'));
-
-        return {
-            id,
-            name: getFieldValue(card, 'name'),
-            track: getFieldValue(card, 'track'),
-            status,
-            imageUrl: getFieldValue(card, 'imageUrl'),
-            liveUrl: getFieldValue(card, 'liveUrl'),
-            repoUrl: getFieldValue(card, 'repoUrl'),
-            description: getFieldValue(card, 'description'),
-            tags: getFieldValue(card, 'tags').split(',').map((tag) => tag.trim()).filter(Boolean)
-        };
-    }).filter((project) => project.name);
-
-    draft.achievements = Array.from(document.querySelectorAll('.achievement-editor')).map((card) => ({
-        id: card.dataset.id || store.buildId('achievement'),
-        title: getFieldValue(card, 'title'),
-        description: getFieldValue(card, 'description')
-    })).filter((item) => item.title);
-
-    draft.experience = Array.from(document.querySelectorAll('.experience-editor')).map((card) => ({
-        id: card.dataset.id || store.buildId('experience'),
-        role: getFieldValue(card, 'role'),
-        company: getFieldValue(card, 'company'),
-        duration: getFieldValue(card, 'duration'),
-        bullets: getFieldValue(card, 'bullets').split('\n').map((line) => line.trim()).filter(Boolean)
-    })).filter((item) => item.role);
-
-    draft.education = Array.from(document.querySelectorAll('.education-editor')).map((card) => ({
-        id: card.dataset.id || store.buildId('education'),
-        icon: getFieldValue(card, 'icon'),
-        title: getFieldValue(card, 'title'),
-        institution: getFieldValue(card, 'institution'),
-        duration: getFieldValue(card, 'duration')
-    })).filter((item) => item.title);
-
-    return draft;
-}
-
-function getFieldValue(card, key) {
-    const target = card.querySelector(`[data-key="${key}"]`);
-    return target ? target.value.trim() : '';
-}
-
-function createBlankProject(store) {
-    return {
-        id: store.buildId('project'),
-        name: '',
-        description: '',
-        status: 'live',
-        track: '',
-        imageUrl: '',
-        liveUrl: '',
-        repoUrl: '',
-        tags: []
+    const payload = {
+        title,
+        slug,
+        excerpt: refs['post-excerpt']?.value.trim() || '',
+        content_html: contentHtml,
+        cover_image: refs['post-cover-image']?.value.trim() || '',
+        cover_alt: refs['post-cover-alt']?.value.trim() || '',
+        category: refs['post-category']?.value || 'Case Study',
+        tags,
+        project_name: refs['post-project-name']?.value.trim() || '',
+        project_url: refs['post-project-url']?.value.trim() || '',
+        reading_minutes: computeReadingMinutes(),
+        status: targetStatus || refs['post-status']?.value || 'draft',
+        author_id: currentSession?.user?.id || null
     };
-}
 
-function createBlankAchievement(store) {
-    return {
-        id: store.buildId('achievement'),
-        title: '',
-        description: ''
-    };
-}
-
-function createBlankExperience(store) {
-    return {
-        id: store.buildId('experience'),
-        role: '',
-        company: '',
-        duration: '',
-        bullets: []
-    };
-}
-
-function createBlankEducation(store) {
-    return {
-        id: store.buildId('education'),
-        icon: 'fas fa-graduation-cap',
-        title: '',
-        institution: '',
-        duration: ''
-    };
-}
-
-function renderStatusOptions(active) {
-    const statuses = [
-        { value: 'live', label: 'Live' },
-        { value: 'building', label: 'Building' },
-        { value: 'pilot', label: 'Pilot' }
-    ];
-
-    return statuses.map((item) => {
-        const selected = item.value === active ? 'selected' : '';
-        return `<option value="${item.value}" ${selected}>${item.label}</option>`;
-    }).join('');
-}
-
-function setInputValue(id, value) {
-    const node = document.getElementById(id);
-    if (node) {
-        node.value = value || '';
+    if (payload.status === 'published') {
+        const existing = posts.find((p) => p.id === editingPostId);
+        payload.published_at = existing?.published_at || new Date().toISOString();
     }
+
+    refs['save-draft-btn'].disabled = true;
+    refs['publish-post-btn'].disabled = true;
+    setMsg(refs['admin-message'], 'Saving article...', '');
+
+    let res;
+    if (editingPostId) {
+        res = await supabase.from('blog_posts').update(payload).eq('id', editingPostId).select().single();
+    } else {
+        res = await supabase.from('blog_posts').insert(payload).select().single();
+    }
+
+    refs['save-draft-btn'].disabled = false;
+    refs['publish-post-btn'].disabled = false;
+
+    if (res.error) {
+        setMsg(refs['admin-message'], res.error.message || 'Could not save article.', 'error');
+        return;
+    }
+
+    await loadPosts();
+    if (res.data) {
+        loadIntoEditor(res.data);
+    }
+    setMsg(
+        refs['admin-message'],
+        payload.status === 'published' ? `Published live at /blog/${slug}` : 'Draft saved.',
+        'success'
+    );
 }
 
-function getInputValue(id) {
-    const node = document.getElementById(id);
-    return node ? node.value.trim() : '';
+async function deleteCurrentPost() {
+    if (!editingPostId) return;
+    if (!window.confirm('Delete this article permanently?')) return;
+
+    const { error } = await supabase.from('blog_posts').delete().eq('id', editingPostId);
+    if (error) {
+        setMsg(refs['admin-message'], error.message || 'Delete failed.', 'error');
+        return;
+    }
+
+    resetEditor();
+    await loadPosts();
+    setMsg(refs['admin-message'], 'Article deleted.', 'success');
 }
 
-function createEmptyEditorState(message) {
-    const item = document.createElement('p');
-    item.className = 'section-hint';
-    item.textContent = message;
-    return item;
+function openPreview() {
+    const title = refs['post-title']?.value.trim() || 'Untitled Article';
+    const excerpt = refs['post-excerpt']?.value.trim() || '';
+    const cover = refs['post-cover-image']?.value.trim() || '';
+    const rawHtml = quill ? quill.getSemanticHTML() : '';
+    const cleanHtml = window.DOMPurify ? window.DOMPurify.sanitize(rawHtml) : rawHtml;
+
+    refs['preview-title'].textContent = title;
+    refs['preview-excerpt'].textContent = excerpt;
+    if (cover) {
+        refs['preview-cover'].src = cover;
+        refs['preview-cover'].classList.remove('is-hidden');
+    } else {
+        refs['preview-cover'].classList.add('is-hidden');
+    }
+    refs['preview-body'].innerHTML = cleanHtml;
+    refs['preview-modal']?.classList.remove('is-hidden');
 }
 
-function escapeHtml(value) {
-    return String(value || '')
-        .replace(/&/g, '&amp;')
-        .replace(/</g, '&lt;')
-        .replace(/>/g, '&gt;')
-        .replace(/"/g, '&quot;')
-        .replace(/'/g, '&#039;');
+function initPortfolioJsonTab() {
+    const store = window.PortfolioContentStore;
+    if (!store || !refs['portfolio-json-preview']) return;
+
+    const paintJson = () => {
+        refs['portfolio-json-preview'].value = JSON.stringify(store.getContent(), null, 2);
+    };
+    paintJson();
+
+    refs['export-json']?.addEventListener('click', () => {
+        const blob = new Blob([JSON.stringify(store.getContent(), null, 2)], { type: 'application/json' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = 'bamietech-portfolio-content.json';
+        a.click();
+        URL.revokeObjectURL(url);
+    });
+
+    refs['import-json']?.addEventListener('change', async (e) => {
+        const file = e.target.files?.[0];
+        e.target.value = '';
+        if (!file) return;
+        try {
+            const parsed = JSON.parse(await file.text());
+            store.saveContent(parsed);
+            paintJson();
+            setMsg(refs['admin-message'], 'Imported portfolio JSON into local cache.', 'success');
+        } catch (err) {
+            setMsg(refs['admin-message'], 'Invalid JSON file.', 'error');
+        }
+    });
+
+    refs['reset-defaults']?.addEventListener('click', () => {
+        store.resetContent();
+        paintJson();
+        setMsg(refs['admin-message'], 'Local portfolio cache reset to defaults.', 'success');
+    });
 }
