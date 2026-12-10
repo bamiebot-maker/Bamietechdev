@@ -23,6 +23,16 @@ function sanitizeArticleHtml(rawHtml) {
         .replace(/&nbsp;|\u00a0/gi, ' ');
 }
 
+function toSocialOgImage(url) {
+    const raw = String(url || '').trim();
+    if (!raw) return 'https://bamietech.com.ng/img/bamie.jpg';
+    // Auto-optimize Cloudinary cover images to 1200x630 JPEG (<300KB) so WhatsApp/X/LinkedIn always show the preview card
+    if (raw.includes('res.cloudinary.com/') && raw.includes('/image/upload/') && !raw.includes('/image/upload/c_fill,')) {
+        return raw.replace('/image/upload/', '/image/upload/c_fill,w_1200,h_630,g_auto,q_auto:good,f_jpg/');
+    }
+    return raw;
+}
+
 function formatDate(dateString) {
     if (!dateString) return '';
     const d = new Date(dateString);
@@ -101,10 +111,10 @@ export default async function handler(req, res) {
         return;
     }
 
-    const title = post.title || 'Article';
-    const description = post.excerpt || `${title} — written by Ibrahim Sobur Bamidele (BamietechDev).`;
+    const title = String(post.title || 'Article').replace(/\s+/g, ' ').trim();
+    const description = String(post.excerpt || `${title} — written by Ibrahim Sobur Bamidele (BamietechDev).`).replace(/\s+/g, ' ').trim();
     const canonical = `https://bamietech.com.ng/blog/${encodeURIComponent(post.slug)}`;
-    const ogImage = post.cover_image || 'https://bamietech.com.ng/img/bamie.jpg';
+    const ogImage = toSocialOgImage(post.cover_image);
     const publishedIso = post.published_at || post.created_at || new Date().toISOString();
     const modifiedIso = post.updated_at || publishedIso;
     const dateLabel = formatDate(publishedIso);
@@ -163,6 +173,7 @@ export default async function handler(req, res) {
     <meta property="og:description" content="${escapeHtml(description)}">
     <meta property="og:image" content="${escapeHtml(ogImage)}">
     <meta property="og:image:secure_url" content="${escapeHtml(ogImage)}">
+    <meta property="og:image:type" content="image/jpeg">
     <meta property="og:image:alt" content="${escapeHtml(post.cover_alt || title)}">
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="630">
