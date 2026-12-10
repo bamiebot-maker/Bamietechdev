@@ -19,7 +19,8 @@ function sanitizeArticleHtml(rawHtml) {
         .replace(/<object[\s\S]*?>[\s\S]*?<\/object>/gi, '')
         .replace(/<embed[^>]*>/gi, '')
         .replace(/\son[a-z]+\s*=\s*(?:"[^"]*"|'[^']*'|[^\s>]+)/gi, '')
-        .replace(/(href|src)\s*=\s*(["'])\s*javascript:[^"']*\2/gi, '$1="#"');
+        .replace(/(href|src)\s*=\s*(["'])\s*javascript:[^"']*\2/gi, '$1="#"')
+        .replace(/&nbsp;|\u00a0/gi, ' ');
 }
 
 function formatDate(dateString) {
@@ -173,7 +174,7 @@ export default async function handler(req, res) {
     <meta name="twitter:image" content="${escapeHtml(ogImage)}">
     <meta name="twitter:image:alt" content="${escapeHtml(post.cover_alt || title)}">
     <script type="application/ld+json">${schemaJson}</script>
-    <link rel="stylesheet" href="/style.css?v=3.5">
+    <link rel="stylesheet" href="/style.css?v=3.6">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">

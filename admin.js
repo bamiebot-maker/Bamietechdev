@@ -451,7 +451,7 @@ async function savePost(targetStatus) {
         return;
     }
 
-    const contentHtml = quill ? quill.getSemanticHTML() : '';
+    const contentHtml = quill ? quill.getSemanticHTML().replace(/&nbsp;|\u00a0/gi, ' ') : '';
     const tags = (refs['post-tags']?.value || '')
         .split(',')
         .map((s) => s.trim())
@@ -527,7 +527,7 @@ function openPreview() {
     const title = refs['post-title']?.value.trim() || 'Untitled Article';
     const excerpt = refs['post-excerpt']?.value.trim() || '';
     const cover = refs['post-cover-image']?.value.trim() || '';
-    const rawHtml = quill ? quill.getSemanticHTML() : '';
+    const rawHtml = quill ? quill.getSemanticHTML().replace(/&nbsp;|\u00a0/gi, ' ') : '';
     const cleanHtml = window.DOMPurify ? window.DOMPurify.sanitize(rawHtml) : rawHtml;
 
     refs['preview-title'].textContent = title;

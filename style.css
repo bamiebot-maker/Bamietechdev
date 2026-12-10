@@ -1659,6 +1659,9 @@ a.lga-chip:hover {
     font-size: 1.04rem;
     line-height: 1.78;
     color: var(--ink);
+    max-width: 100%;
+    overflow-wrap: break-word;
+    word-break: normal;
 }
 
 .article-body h2,
