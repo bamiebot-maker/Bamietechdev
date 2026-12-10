@@ -116,3 +116,30 @@ CREATE POLICY "Admins can delete posts"
     FOR DELETE
     TO authenticated
     USING (public.is_blog_admin());
+
+-- 4. Explicit role grants (required on newer Supabase projects with publishable keys)
+ALTER TABLE public.blog_posts ADD COLUMN IF NOT EXISTS views BIGINT NOT NULL DEFAULT 0;
+
+CREATE OR REPLACE FUNCTION public.increment_post_views(post_slug TEXT)
+RETURNS BIGINT
+LANGUAGE plpgsql
+SECURITY DEFINER
+SET search_path = public
+AS $$
+DECLARE
+    updated_views BIGINT;
+BEGIN
+    UPDATE public.blog_posts
+    SET views = COALESCE(views, 0) + 1
+    WHERE slug = post_slug AND status = 'published'
+    RETURNING views INTO updated_views;
+    RETURN COALESCE(updated_views, 0);
+END;
+$$;
+
+GRANT USAGE ON SCHEMA public TO anon, authenticated;
+GRANT SELECT ON public.blog_posts TO anon;
+GRANT SELECT, INSERT, UPDATE, DELETE ON public.blog_posts TO authenticated;
+GRANT SELECT ON public.blog_admins TO authenticated;
+GRANT EXECUTE ON FUNCTION public.is_blog_admin() TO anon, authenticated;
+GRANT EXECUTE ON FUNCTION public.increment_post_views(TEXT) TO anon, authenticated;

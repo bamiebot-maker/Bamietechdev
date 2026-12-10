@@ -70,3 +70,5 @@ node_modules/
 
 # Vercel build output
 dist/
+.vercel
+.env*

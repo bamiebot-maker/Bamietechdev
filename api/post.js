@@ -108,8 +108,14 @@ export default async function handler(req, res) {
     const modifiedIso = post.updated_at || publishedIso;
     const dateLabel = formatDate(publishedIso);
     const readingMins = Number(post.reading_minutes) > 0 ? Number(post.reading_minutes) : 3;
+    const viewsCount = Number(post.views) >= 0 ? Number(post.views) : 0;
     const tags = Array.isArray(post.tags) ? post.tags : [];
     const safeBodyHtml = sanitizeArticleHtml(post.content_html);
+    const shareTitle = encodeURIComponent(title);
+    const shareUrl = encodeURIComponent(canonical);
+    const whatsappHref = `https://wa.me/?text=${encodeURIComponent(`${title} — ${canonical}`)}`;
+    const twitterHref = `https://twitter.com/intent/tweet?text=${shareTitle}&url=${shareUrl}&via=bamietech_dev`;
+    const linkedinHref = `https://www.linkedin.com/sharing/share-offsite/?url=${shareUrl}`;
 
     const schemaJson = JSON.stringify({
         '@context': 'https://schema.org',
@@ -155,14 +161,19 @@ export default async function handler(req, res) {
     <meta property="og:title" content="${escapeHtml(title)}">
     <meta property="og:description" content="${escapeHtml(description)}">
     <meta property="og:image" content="${escapeHtml(ogImage)}">
+    <meta property="og:image:secure_url" content="${escapeHtml(ogImage)}">
+    <meta property="og:image:alt" content="${escapeHtml(post.cover_alt || title)}">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:site" content="@bamietech_dev">
     <meta name="twitter:creator" content="@bamietech_dev">
     <meta name="twitter:title" content="${escapeHtml(title)}">
     <meta name="twitter:description" content="${escapeHtml(description)}">
     <meta name="twitter:image" content="${escapeHtml(ogImage)}">
+    <meta name="twitter:image:alt" content="${escapeHtml(post.cover_alt || title)}">
     <script type="application/ld+json">${schemaJson}</script>
-    <link rel="stylesheet" href="/style.css?v=3.4">
+    <link rel="stylesheet" href="/style.css?v=3.5">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
@@ -202,6 +213,7 @@ export default async function handler(req, res) {
                         <span class="tag">${escapeHtml(post.category || 'Article')}</span>
                         ${dateLabel ? `<span><i class="far fa-calendar" aria-hidden="true"></i> ${escapeHtml(dateLabel)}</span>` : ''}
                         <span><i class="far fa-clock" aria-hidden="true"></i> ${readingMins} min read</span>
+                        <span id="article-views"><i class="far fa-eye" aria-hidden="true"></i> ${viewsCount.toLocaleString()} ${viewsCount === 1 ? 'view' : 'views'}</span>
                     </div>
                     <h1 class="article-title">${escapeHtml(title)}</h1>
                     ${description ? `<p class="article-excerpt">${escapeHtml(description)}</p>` : ''}
@@ -227,6 +239,24 @@ export default async function handler(req, res) {
                         ? `<div class="article-tags">${tags.map((t) => `<span class="tag">${escapeHtml(t)}</span>`).join('')}</div>`
                         : ''
                 }
+
+                <div class="article-share-bar" aria-label="Share this article">
+                    <span class="share-label"><i class="fas fa-share-nodes" aria-hidden="true"></i> Share this article</span>
+                    <div class="share-buttons">
+                        <a href="${escapeHtml(whatsappHref)}" target="_blank" rel="noopener noreferrer" class="share-btn" aria-label="Share on WhatsApp">
+                            <i class="fab fa-whatsapp" aria-hidden="true"></i> WhatsApp
+                        </a>
+                        <a href="${escapeHtml(twitterHref)}" target="_blank" rel="noopener noreferrer" class="share-btn" aria-label="Share on X">
+                            <i class="fab fa-x-twitter" aria-hidden="true"></i> X
+                        </a>
+                        <a href="${escapeHtml(linkedinHref)}" target="_blank" rel="noopener noreferrer" class="share-btn" aria-label="Share on LinkedIn">
+                            <i class="fab fa-linkedin-in" aria-hidden="true"></i> LinkedIn
+                        </a>
+                        <button type="button" id="copy-article-link" class="share-btn" data-url="${escapeHtml(canonical)}">
+                            <i class="far fa-copy" aria-hidden="true"></i> <span>Copy link</span>
+                        </button>
+                    </div>
+                </div>
 
                 <aside class="author-box">
                     <img src="/img/bamie.jpg" alt="Ibrahim Sobur Bamidele" class="author-box-avatar">
@@ -274,6 +304,46 @@ export default async function handler(req, res) {
         const hb = document.getElementById('hamburger'), nm = document.getElementById('nav-menu');
         hb?.addEventListener('click', () => { const open = hb.classList.toggle('active'); nm?.classList.toggle('active', open); hb.setAttribute('aria-expanded', String(open)); });
         nm?.querySelectorAll('a').forEach(a => a.addEventListener('click', () => { hb?.classList.remove('active'); nm?.classList.remove('active'); hb?.setAttribute('aria-expanded', 'false'); }));
+
+        const copyBtn = document.getElementById('copy-article-link');
+        copyBtn?.addEventListener('click', async () => {
+            const url = copyBtn.getAttribute('data-url') || window.location.href;
+            try {
+                if (navigator.share) {
+                    await navigator.share({ title: document.title, url });
+                    return;
+                }
+                await navigator.clipboard.writeText(url);
+                const label = copyBtn.querySelector('span');
+                if (label) { label.textContent = 'Copied!'; setTimeout(() => { label.textContent = 'Copy link'; }, 2000); }
+            } catch (_err) {
+                window.prompt('Copy article link:', url);
+            }
+        });
+
+        (async () => {
+            const slug = ${JSON.stringify(post.slug)};
+            const key = 'viewed_post_' + slug;
+            if (!slug || sessionStorage.getItem(key)) return;
+            sessionStorage.setItem(key, '1');
+            try {
+                const res = await fetch(${JSON.stringify(`${SUPABASE_URL}/rest/v1/rpc/increment_post_views`)}, {
+                    method: 'POST',
+                    headers: {
+                        apikey: ${JSON.stringify(SUPABASE_KEY)},
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify({ post_slug: slug })
+                });
+                if (res.ok) {
+                    const count = await res.json();
+                    const el = document.getElementById('article-views');
+                    if (el && typeof count === 'number') {
+                        el.innerHTML = '<i class="far fa-eye" aria-hidden="true"></i> ' + count.toLocaleString() + (count === 1 ? ' view' : ' views');
+                    }
+                }
+            } catch (_e) {}
+        })();
     </script>
 </body>
 </html>`;

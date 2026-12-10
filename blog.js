@@ -59,7 +59,7 @@
 
         try {
             const resp = await fetch(
-                `${SUPABASE_URL}/rest/v1/blog_posts?status=eq.published&select=id,slug,title,excerpt,cover_image,cover_alt,category,tags,reading_minutes,published_at,created_at&order=published_at.desc`,
+                `${SUPABASE_URL}/rest/v1/blog_posts?status=eq.published&select=*&order=published_at.desc`,
                 {
                     headers: { apikey: SUPABASE_KEY }
                 }
@@ -133,7 +133,9 @@
             meta.className = 'blog-card-meta';
             const dateStr = formatDate(post.published_at || post.created_at);
             const mins = Number(post.reading_minutes) > 0 ? `${post.reading_minutes} min read` : '3 min read';
-            meta.textContent = dateStr ? `${dateStr} · ${mins}` : mins;
+            const viewsNum = Number(post.views) >= 0 ? Number(post.views) : 0;
+            const viewsStr = `${viewsNum.toLocaleString()} ${viewsNum === 1 ? 'view' : 'views'}`;
+            meta.textContent = dateStr ? `${dateStr} · ${mins} · ${viewsStr}` : `${mins} · ${viewsStr}`;
 
             const title = document.createElement('h3');
             title.className = 'blog-card-title';

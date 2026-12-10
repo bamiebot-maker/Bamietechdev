@@ -1777,6 +1777,57 @@ a.lga-chip:hover {
     color: var(--ink-soft);
 }
 
+.article-share-bar {
+    margin-top: 2.2rem;
+    padding: 1rem 1.25rem;
+    border-radius: var(--radius);
+    background: var(--bg-tinted);
+    border: 1px solid var(--border);
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.85rem;
+}
+
+.share-label {
+    font-size: 0.88rem;
+    font-weight: 600;
+    color: var(--ink);
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+}
+
+.share-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+}
+
+.share-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    padding: 0.45rem 0.85rem;
+    border-radius: 999px;
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--ink);
+    font-size: 0.82rem;
+    font-weight: 600;
+    text-decoration: none;
+    cursor: pointer;
+    font-family: inherit;
+    transition: border-color 0.2s ease, color 0.2s ease, transform 0.2s ease;
+}
+
+.share-btn:hover {
+    border-color: var(--accent-deep);
+    color: var(--accent-deep);
+    transform: translateY(-1px);
+}
+
 .author-box-links {
     margin-top: 0.85rem;
     display: flex;
@@ -1786,6 +1837,11 @@ a.lga-chip:hover {
 
 @media (max-width: 640px) {
     .author-box {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .article-share-bar {
         flex-direction: column;
         align-items: flex-start;
     }

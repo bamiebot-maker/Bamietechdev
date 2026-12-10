@@ -380,7 +380,8 @@ function renderPostList() {
 
         const slug = document.createElement('span');
         slug.className = 'post-list-meta';
-        slug.textContent = `/blog/${post.slug}`;
+        const viewsCount = Number(post.views) >= 0 ? Number(post.views) : 0;
+        slug.textContent = `/blog/${post.slug} · ${viewsCount.toLocaleString()} ${viewsCount === 1 ? 'view' : 'views'}`;
 
         item.append(top, title, slug);
         item.addEventListener('click', () => loadIntoEditor(post));
